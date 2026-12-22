@@ -1,0 +1,24 @@
+#!/bin/sh
+# Registers Forma and its light and dark variants, and selects Forma on a fresh install.
+
+changed=0
+
+set_opt() {
+	if ! uci -q get "luci.$1" >/dev/null; then
+		uci set "luci.$1=$2"
+		changed=1
+	fi
+}
+
+set_opt themes.Forma /luci-static/forma
+
+if [ "$PKG_UPGRADE" != 1 ] && [ $changed = 1 ]; then
+	uci set luci.main.mediaurlbase=/luci-static/forma
+fi
+
+set_opt themes.FormaDark /luci-static/forma-dark
+set_opt themes.FormaLight /luci-static/forma-light
+
+[ $changed = 1 ] && uci commit luci
+
+exit 0

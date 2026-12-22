@@ -1,0 +1,24 @@
+{#
+ Forma theme footer. Derived from luci-theme-bootstrap's footer.ut:
+ Copyright 2008 Steven Barth <steven@midlink.org>
+ Copyright 2012 David Menting <david@nut-bolt.nl>
+ Copyright 2008-2022 Jo-Philipp Wich <jo@mein.io>
+ Licensed under the Apache License 2.0.
+-#}
+
+		{% if (!blank_page): %}
+		</div>
+		<footer>
+			<span>
+				<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
+					{{ version.distname }} {{ version.distversion }}</a>
+				{% if (lua_active): %}
+					&middot; {{ _('Lua compatibility mode active') }}
+				{% endif %}
+			</span>
+			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
+		</footer>
+		<script>L.require('menu-forma')</script>
+		{% endif %}
+	</body>
+</html>
