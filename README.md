@@ -2,7 +2,7 @@
 
 Forma is a modern theme for OpenWrt's LuCI web interface. It is a standard LuCI theme package that installs, upgrades and removes like any other.
 
-> Status: Milestone 0. The package, its registration and the test harness work. Until the design system lands, Forma renders with Bootstrap's stylesheet. The plan and its decisions are in [docs/foundation.md](docs/foundation.md).
+> Status: in development, with no release yet. Forma still renders with Bootstrap's stylesheet. What it will be, and why, is in [docs/foundation.md](docs/foundation.md).
 
 ## Install
 
@@ -12,7 +12,7 @@ Download the package for your release from [Releases](https://github.com/Thedoug
 apk add --allow-untrusted luci-theme-forma-*.apk   # OpenWrt 25.12 and later
 ```
 
-A fresh install selects Forma. Choose **Forma** (follows the system appearance), **FormaLight** or **FormaDark** under System > System > Language and Style. Removing the package switches LuCI back to Bootstrap.
+A fresh install selects Forma. On an upgrade, or to switch back to it, choose **Forma** under **System > System > Language and Style**. It follows your system's light or dark appearance. Removing the package switches LuCI back to Bootstrap.
 
 ## Build
 
@@ -44,7 +44,7 @@ When a pull request changes the theme, its tests or the scripts they use, CI run
 | Path | What it is |
 |---|---|
 | `Makefile` | Package definition (luci.mk) |
-| `htdocs/luci-static/forma/` | Stylesheet and images; `forma-dark` and `forma-light` link to it |
+| `htdocs/luci-static/forma/` | Stylesheet and images |
 | `htdocs/luci-static/resources/menu-forma.js` | Navigation |
 | `ucode/template/themes/forma/` | Page header and footer templates |
 | `root/etc/uci-defaults/` | Registers the theme on install |

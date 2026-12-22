@@ -1,10 +1,6 @@
 /*
- * Forma stylesheet.
- *
- * Milestone 0 placeholder: until the design system lands (Milestone 2), Forma borrows
- * luci-theme-bootstrap's stylesheet, which every stock LuCI install ships, so the package can be
- * installed, selected and removed end to end. The header sets data-darkmode exactly as Bootstrap
- * does, so its dark rules apply unchanged.
+ * Forma stylesheet. Until Forma's own styles replace it (ADR 0007), it borrows luci-theme-bootstrap's, which every stock
+ * LuCI install ships. The header sets data-darkmode as Bootstrap does, so its dark rules apply unchanged.
  */
 @import url("../bootstrap/cascade.css");
 @import url("../bootstrap/mobile.css") only screen and (max-device-width: 854px);

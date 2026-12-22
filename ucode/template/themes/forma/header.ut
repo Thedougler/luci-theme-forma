@@ -10,30 +10,39 @@
 	import { getuid, getspnam } from 'luci.core';
 
 	const boardinfo = ubus.call('system', 'board') ?? {};
-	const appearance = (theme == 'forma-dark') ? 'dark' : ((theme == 'forma-light') ? 'light' : null);
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
 
 <!DOCTYPE html>
-<html lang="{{ dispatcher.lang }}" {{ appearance ? `data-appearance="${appearance}"` : '' }}>
+<html lang="{{ dispatcher.lang }}">
 	<head>
 		<meta charset="utf-8">
 		<title>{{ striptags(`${boardinfo.hostname ?? '?'}${dispatched?.title ? ` | ${_(dispatched.title)}` : ''}`) }}</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<meta name="color-scheme" content="{{ appearance ?? 'light dark' }}">
+		<meta name="color-scheme" content="light dark">
 		<meta name="darkreader-lock">
-		{% if (!appearance): %}
+		{#
+			The appearance: 'light' or 'dark' saved in this browser, else the system's (ADR 0008). It runs before the
+			stylesheets, so the page never paints in the other one. data-appearance is what Forma styles;
+			data-darkmode only tells apps, and some of them rewrite it.
+		#}
 		<script>
-			(function(root, query) {
-				function apply() { root.setAttribute('data-darkmode', query.matches); }
-				query.addEventListener('change', apply);
+			(() => {
+				const root = document.documentElement;
+				const system = window.matchMedia('(prefers-color-scheme: dark)');
+				const apply = () => {
+					let saved = null;
+					try { saved = localStorage.getItem('forma-appearance'); } catch (e) { /* storage is blocked */ }
+					const appearance = (saved === 'light' || saved === 'dark') ? saved : (system.matches ? 'dark' : 'light');
+					root.setAttribute('data-appearance', appearance);
+					root.setAttribute('data-darkmode', String(appearance === 'dark'));
+					document.querySelector('meta[name="color-scheme"]').content = appearance;
+				};
+				system.addEventListener('change', apply);
 				apply();
-			})(document.documentElement, window.matchMedia('(prefers-color-scheme: dark)'));
+			})();
 		</script>
-		{% else %}
-		<script>document.documentElement.setAttribute('data-darkmode', {{ appearance == 'dark' ? 'true' : 'false' }});</script>
-		{% endif %}
 		<link rel="stylesheet" href="{{ media }}/forma.css">
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">

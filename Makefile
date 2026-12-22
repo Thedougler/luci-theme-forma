@@ -17,9 +17,11 @@ LUCI_DESCRIPTION:=A modern, responsive LuCI theme with light, dark and system ap
 LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all
 
-# csstidy, LuCI's default CSS minifier, drops modern CSS such as :has() and color-mix(), so the
-# stylesheet ships as written.
+# Everything ships as written (ADR 0004): csstidy drops modern CSS such as :has() and color-mix(), jsmin mangles
+# regular expressions, and precompiled templates would need a newer ucode than OpenWrt 25.12 has.
 LUCI_MINIFY_CSS:=0
+LUCI_MINIFY_JS:=0
+LUCI_MINIFY_UT:=0
 
 define Package/luci-theme-forma/postrm
 #!/bin/sh
@@ -27,11 +29,8 @@ define Package/luci-theme-forma/postrm
 case "$$1" in *upgrade*) exit 0 ;; esac
 [ -n "$${IPKG_INSTROOT}" ] || {
 	uci -q delete luci.themes.Forma
-	uci -q delete luci.themes.FormaDark
-	uci -q delete luci.themes.FormaLight
-	case "$$(uci -q get luci.main.mediaurlbase)" in
-		/luci-static/forma*) uci set luci.main.mediaurlbase=/luci-static/bootstrap ;;
-	esac
+	[ "$$(uci -q get luci.main.mediaurlbase)" != /luci-static/forma ] ||
+		uci set luci.main.mediaurlbase=/luci-static/bootstrap
 	uci commit luci
 }
 exit 0

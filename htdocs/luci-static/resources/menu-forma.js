@@ -1,5 +1,5 @@
-/* Forma menu. Milestone 0: luci-theme-bootstrap's menu-bootstrap.js (Apache-2.0, Jo-Philipp Wich and the
- * LuCI team), unchanged but for its name, until the Forma shell replaces it (Milestone 3). */
+/* Forma menu: luci-theme-bootstrap's menu-bootstrap.js (Apache-2.0, Jo-Philipp Wich and the LuCI team), unchanged but
+ * for its name, until Forma's shell replaces it (ADR 0006). */
 'use strict';
 'require baseclass';
 'require ui';

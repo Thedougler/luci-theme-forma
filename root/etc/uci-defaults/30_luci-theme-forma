@@ -1,24 +1,18 @@
 #!/bin/sh
-# Registers Forma and its light and dark variants, and selects Forma on a fresh install.
+# Registers Forma, and selects it on a fresh install. An upgrade keeps the theme the router uses.
 
-changed=0
-
-set_opt() {
-	if ! uci -q get "luci.$1" >/dev/null; then
-		uci set "luci.$1=$2"
-		changed=1
-	fi
-}
-
-set_opt themes.Forma /luci-static/forma
-
-if [ "$PKG_UPGRADE" != 1 ] && [ $changed = 1 ]; then
-	uci set luci.main.mediaurlbase=/luci-static/forma
+if ! uci -q get luci.themes.Forma >/dev/null; then
+	uci set luci.themes.Forma=/luci-static/forma
+	[ "$PKG_UPGRADE" = 1 ] || uci set luci.main.mediaurlbase=/luci-static/forma
 fi
 
-set_opt themes.FormaDark /luci-static/forma-dark
-set_opt themes.FormaLight /luci-static/forma-light
+# Light and dark were themes of their own before the appearance became a choice per browser (ADR 0008).
+uci -q delete luci.themes.FormaDark
+uci -q delete luci.themes.FormaLight
+case "$(uci -q get luci.main.mediaurlbase)" in
+	/luci-static/forma-*) uci set luci.main.mediaurlbase=/luci-static/forma ;;
+esac
 
-[ $changed = 1 ] && uci commit luci
+uci commit luci
 
 exit 0
