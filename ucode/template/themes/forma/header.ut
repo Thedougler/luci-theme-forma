@@ -1,8 +1,9 @@
 {#
- Forma theme header. Derived from luci-theme-bootstrap's header.ut:
+ Forma theme header. Derived from luci-theme-bootstrap's and luci-theme-footstrap's header.ut:
  Copyright 2008 Steven Barth <steven@midlink.org>
  Copyright 2012 David Menting <david@nut-bolt.nl>
  Copyright 2008-2022 Jo-Philipp Wich <jo@mein.io>
+ Copyright 2026 footstrap theme
  Licensed under the Apache License 2.0.
 -#}
 
@@ -45,16 +46,16 @@
 			})();
 		</script>
 		{# The version changes with every package operation: uhttpd sends no Cache-Control, so browsers guess. #}
-		<link rel="stylesheet" href="{{ media }}/tokens.css?v={{ pkgs_update_time }}">
-		<link rel="stylesheet" href="{{ media }}/components.css?v={{ pkgs_update_time }}">
-		<link rel="stylesheet" href="{{ media }}/shell.css?v={{ pkgs_update_time }}">
+		<link rel="stylesheet" data-forma-shell href="{{ media }}/tokens.css?v={{ pkgs_update_time }}">
+		<link rel="stylesheet" data-forma-shell href="{{ media }}/components.css?v={{ pkgs_update_time }}">
+		<link rel="stylesheet" data-forma-shell href="{{ media }}/shell.css?v={{ pkgs_update_time }}">
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
 		{% if (dispatched?.css): %}
 		<link rel="stylesheet" href="{{ resource }}/{{ dispatched.css }}">
 		{% endif %}
 		{% if (css): %}
-		<style title="text/css">{{ css }}</style>
+		<style data-forma-shell>{{ css }}</style>
 		{% endif %}
 		<script src="{{ dispatcher.build_url('admin/translations', dispatcher.lang) }}"></script>
 		<script src="{{ resource }}/cbi.js"></script>
@@ -63,12 +64,36 @@
 	{% const page = entityencode(join('-', length(ctx.path) ? ctx.path : ctx.request_path), true) %}
 	<body class="lang_{{ dispatcher.lang }}" data-page="{{ page }}">
 		{% if (!blank_page): %}
+		{#
+			The engine swaps pages inside this document, so it has to know what an app leaves on <body>: such a page ends
+			with a full load. First, before any script can add something. From luci-theme-footstrap's header.ut.
+		#}
+		<script>
+			(() => {
+				const body = document.body;
+				const adds = window.__formaBodyAdds = [];
+				[ 'appendChild', 'insertBefore', 'replaceChild', 'append', 'prepend', 'insertAdjacentElement', 'insertAdjacentHTML' ].forEach((name) => {
+					const original = body[name];
+					Object.defineProperty(body, name, {
+						configurable: true,
+						writable: true,
+						value(...args) {
+							const before = [ ...this.children ];
+							const result = original.apply(this, args);
+							adds.push(...[ ...this.children ].filter((child) => !before.includes(child)));
+							return result;
+						}
+					});
+				});
+			})();
+		</script>
+		{# data-forma-chrome: the shell's own parts, which the engine keeps out of reach of an app's styles. #}
 		{% include('themes/forma/partials/icons') %}
 		{% include('themes/forma/partials/nav') %}
-		<a class="forma-skip" href="#maincontent">{{ _('Skip to content') }}</a>
+		<a class="forma-skip" data-forma-chrome href="#maincontent">{{ _('Skip to content') }}</a>
 
 		{# LuCI finds #indicators once and keeps it, so there is one, in the bar that every page and width shows. #}
-		<header class="forma-bar">
+		<header class="forma-bar" data-forma-chrome>
 			<button type="button" class="forma-button" id="forma-menu" aria-expanded="false" aria-controls="forma-rail" aria-label="{{ _('Menu') }}">
 				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-menu"/></svg>
 			</button>
@@ -76,7 +101,7 @@
 			<div id="indicators"></div>
 		</header>
 
-		<nav id="forma-rail" aria-label="{{ _('Menu') }}">
+		<nav id="forma-rail" data-forma-chrome aria-label="{{ _('Menu') }}">
 			<a class="forma-nameplate" href="{{ dispatcher.build_url() }}">
 				<span class="forma-name">{{ hostname }}</span>
 				<span class="forma-model">{{ entityencode(striptags(boardinfo.model ?? ''), true) }}</span>
@@ -89,10 +114,12 @@
 			</a>
 			{% endif %}
 		</nav>
-		<div id="forma-scrim"></div>
+		<div id="forma-scrim" data-forma-chrome></div>
 
 		<main id="maincontent" tabindex="-1">
-			<h1 class="forma-sr" id="forma-title">{{ entityencode(striptags(dispatched?.title ? _(dispatched.title) : boardinfo.hostname ?? 'OpenWrt'), true) }}</h1>
+			<h1 class="forma-sr" id="forma-title" data-forma-chrome>{{ entityencode(striptags(dispatched?.title ? _(dispatched.title) : boardinfo.hostname ?? 'OpenWrt'), true) }}</h1>
+			{# A swap fires no load event: the engine writes the new page's title here for screen readers. #}
+			<div class="forma-sr" id="forma-nav-status" data-forma-chrome role="status"></div>
 			<div class="forma-content" data-page="{{ page }}">
 			{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}
 				<div class="alert-message warning">

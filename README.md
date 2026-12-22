@@ -49,10 +49,10 @@ When a pull request changes the theme, its tests or the scripts they use, CI run
 | `root/usr/share/forma/nav.d/` | Which destination holds each LuCI page |
 | `ucode/template/themes/forma/` | Page header and footer templates, with the shell |
 | `root/etc/uci-defaults/` | Registers the theme on install |
-| `ci/` | Package build, test routers, release |
+| `ci/` | Package build, test routers, the vendored navigation engine, release |
 | `mise.toml` | Pinned tools and every check; `mise run ci` runs the ones that need no Docker |
 | `tests/` | Tests of every page, and the list of pages |
 
 ## License
 
-Apache-2.0. Parts of the templates and the menu script derive from LuCI's Bootstrap theme, also Apache-2.0.
+Apache-2.0. The page templates derive from LuCI's Bootstrap theme, and the navigation engine is [Footstrap](https://github.com/VizzleTF/luci-theme-footstrap)'s, both Apache-2.0. The icons are [Lucide](https://lucide.dev)'s, ISC.

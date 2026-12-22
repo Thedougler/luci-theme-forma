@@ -8,6 +8,19 @@
 		min-height: 100vh;
 	}
 
+	/* What an app sets on every element or on <body> would reach the shell by inheritance. Its rules can't match the shell's
+	   own parts: forma-sheets.js sees to that. */
+	:where([data-forma-chrome]) {
+		color: var(--forma-color-text);
+		font: var(--forma-text-md) / 1.47 var(--forma-font-sans);
+		letter-spacing: normal;
+		word-spacing: normal;
+		text-align: start;
+		text-indent: 0;
+		text-transform: none;
+		cursor: auto;
+	}
+
 	.forma-icon { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 	.forma-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.forma-skip { position: fixed; z-index: 1200; inset: var(--forma-space-2) auto auto var(--forma-space-2); padding: var(--forma-space-2) var(--forma-space-4); background: var(--forma-color-surface-panel); border: 1px solid var(--forma-color-border-control); }
@@ -61,6 +74,17 @@
 	#maincontent > footer { display: flex; flex-wrap: wrap; gap: var(--forma-space-4); padding-block-start: var(--forma-space-6); font-size: var(--forma-text-sm); }
 	#maincontent > footer :is(a, span) { color: var(--forma-color-text-muted); }
 
+	/* A page reached by a swap has no such heading, which only LuCI's template of this one page prints. */
+	[data-page="admin-status-overview"] > h2[name="content"] { display: none; }
+
+	/* The next page is drawn here until it is complete. It needs a width, because views measure themselves. */
+	.forma-staging { visibility: hidden; height: 0; overflow: clip; }
+
+	/* Appears when the next page takes more than a moment. */
+	#forma-nav-progress { position: fixed; z-index: 1100; inset: 0 0 auto; height: 2px; background: var(--forma-color-accent); transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none; }
+	#forma-nav-progress[data-state="active"] { opacity: 1; transform: scaleX(.8); transition: transform 2s cubic-bezier(.1, .7, .1, 1); }
+	#forma-nav-progress[data-state="done"] { transform: scaleX(1); transition: transform var(--forma-duration), opacity 300ms 100ms; }
+
 	#forma-scrim { display: none; }
 
 	@media (width < 64rem) {
@@ -80,6 +104,6 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.forma-drawer-open #forma-rail { transition: none; }
+		.forma-drawer-open #forma-rail, #forma-nav-progress[data-state] { transition: none; }
 	}
 }
