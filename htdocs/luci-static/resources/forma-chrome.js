@@ -108,6 +108,16 @@ function wireDrawer() {
 	window.matchMedia('(width >= 64rem)').addEventListener('change', (query) => query.matches && isOpen() && setDrawer(false));
 }
 
+/* header.ut applies the choice before the page paints; this only shows and changes it. */
+function wireAppearance() {
+	const choices = document.querySelectorAll('#forma-appearance input');
+	const show = () => choices.forEach((choice) => { choice.checked = (choice.value === window.formaAppearance.get()); });
+
+	choices.forEach((choice) => choice.addEventListener('change', () => window.formaAppearance.set(choice.value)));
+	document.addEventListener('forma-appearance', show);
+	show();
+}
+
 function renderChrome() {
 	renderRail();
 	renderTabs();
@@ -120,6 +130,7 @@ return baseclass.extend({
 		tree = menu;
 		destinations = nav.build(menu, nav.map());
 		wireDrawer();
+		wireAppearance();
 		renderChrome();
 	}
 });

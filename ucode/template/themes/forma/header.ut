@@ -25,24 +25,51 @@
 		<meta name="color-scheme" content="light dark">
 		<meta name="darkreader-lock">
 		{#
-			The appearance: 'light' or 'dark' saved in this browser, else the system's (ADR 0008). It runs before the
+			The appearance: 'light' or 'dark' as chosen in this browser, else the system's (ADR 0008). It runs before the
 			stylesheets, so the page never paints in the other one. data-appearance is what Forma styles;
-			data-darkmode only tells apps, and some of them rewrite it.
+			data-darkmode only tells apps, and some of them rewrite it. forma-chrome.js wires the switch to formaAppearance.
 		#}
 		<script>
 			(() => {
 				const root = document.documentElement;
 				const system = window.matchMedia('(prefers-color-scheme: dark)');
+				const key = 'forma-appearance';
+				const known = (value) => ((value === 'light' || value === 'dark') ? value : 'auto');
+				let choice = 'auto';
+
 				const apply = () => {
-					let saved = null;
-					try { saved = localStorage.getItem('forma-appearance'); } catch (e) { /* storage is blocked */ }
-					const appearance = (saved === 'light' || saved === 'dark') ? saved : (system.matches ? 'dark' : 'light');
+					const appearance = (choice === 'auto') ? (system.matches ? 'dark' : 'light') : choice;
+
 					root.setAttribute('data-appearance', appearance);
 					root.setAttribute('data-darkmode', String(appearance === 'dark'));
 					document.querySelector('meta[name="color-scheme"]').content = appearance;
 				};
-				system.addEventListener('change', apply);
+
+				window.formaAppearance = {
+					get: () => choice,
+					set(value) {
+						choice = known(value);
+						apply();
+						/* Without storage the choice lasts as long as the document. */
+						try {
+							if (choice === 'auto') localStorage.removeItem(key);
+							else localStorage.setItem(key, choice);
+						}
+						catch (e) { /* storage is blocked */ }
+					}
+				};
+
+				try { choice = known(localStorage.getItem(key)); } catch (e) { /* storage is blocked */ }
 				apply();
+				system.addEventListener('change', apply);
+				/* Another tab made a choice. */
+				window.addEventListener('storage', (ev) => {
+					if (ev.key === key || ev.key === null) {
+						choice = known(ev.newValue);
+						apply();
+						document.dispatchEvent(new CustomEvent('forma-appearance'));
+					}
+				});
 			})();
 		</script>
 		{# The version changes with every package operation: uhttpd sends no Cache-Control, so browsers guess. #}
@@ -107,6 +134,12 @@
 				<span class="forma-model">{{ entityencode(striptags(boardinfo.model ?? ''), true) }}</span>
 			</a>
 			<ul id="topmenu"></ul>
+			<fieldset id="forma-appearance">
+				<legend class="forma-sr">{{ _('Design') }}</legend>
+				{% for (let choice in [ [ 'light', _('Light') ], [ 'dark', _('Dark') ], [ 'auto', _('Auto') ] ]): %}
+				<label><input type="radio" class="forma-sr" name="forma-appearance" value="{{ choice[0] }}"><span>{{ choice[1] }}</span></label>
+				{% endfor %}
+			</fieldset>
 			{% if (dispatcher.lookup('admin/logout')): %}
 			<a class="forma-logout" href="{{ dispatcher.build_url('admin/logout') }}">
 				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-logout"/></svg>
