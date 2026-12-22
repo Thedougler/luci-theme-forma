@@ -31,7 +31,7 @@ ci/build-package   # dist/*.apk
 
 ## Test
 
-`ci/router/build` starts a disposable OpenWrt router from an official `openwrt/rootfs` image with the package installed, and `tests/screenshots.mjs` logs in and screenshots every page in `tests/pages.json` at 390, 820 and 1440 px, in light and dark:
+`ci/router/build` starts a disposable OpenWrt router from an official `openwrt/rootfs` image with the package installed. `ci/test` then logs in, checks that every page in `tests/pages.json` loads and works with Forma, and saves it at 390, 820 and 1440 px, in light and dark:
 
 ```sh
 mise run router:25.12   # or router:twin, router:snapshot
@@ -50,7 +50,7 @@ When a pull request changes the theme, its tests or the scripts they use, CI run
 | `root/etc/uci-defaults/` | Registers the theme on install |
 | `ci/` | Package build, test routers, release |
 | `mise.toml` | Pinned tools and every check; `mise run ci` runs the ones that need no Docker |
-| `tests/` | Screenshot test and its page list |
+| `tests/` | Tests of every page, and the list of pages |
 
 ## License
 
