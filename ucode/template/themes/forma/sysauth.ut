@@ -1,0 +1,94 @@
+{#
+ The login page. Derived from luci-base's sysauth.ut, with parts of luci-theme-footstrap's:
+ Copyright 2008 Steven Barth <steven@midlink.org>
+ Copyright 2008-2012 Jo-Philipp Wich <jow@openwrt.org>
+ Copyright 2026 footstrap theme
+ Licensed under the Apache License 2.0.
+
+ LuCI's own page would draw the whole shell around the form, with nothing in it working. The server renders this one
+ complete, so it needs no JavaScript. Every field the login backend asks for has to be here: a one-time code that is not
+ shown locks its user out.
+-#}
+{%
+	const boardinfo = ubus.call('system', 'board') ?? {};
+	const attributes = [ 'placeholder', 'inputmode', 'pattern', 'maxlength', 'autocomplete' ];
+	const safe = (value) => entityencode(`${value ?? ''}`, true);
+	const https = uci.get('uhttpd', 'main', 'listen_https') ?? [];
+	const ports = uniq(filter(
+		map((type(https) == 'string') ? split(https, /\s+/) : https, (address) => +match(address, /\d+$/)?.[0]),
+		(port) => port > 0 && port <= 65535
+	));
+-%}
+
+{% include('header', { blank_page: true }) %}
+
+<main class="forma-login">
+	<div class="forma-nameplate">
+		<h1 class="forma-name">{{ safe(striptags(boardinfo.hostname ?? 'OpenWrt')) }}</h1>
+		<span class="forma-model">{{ safe(striptags(boardinfo.model ?? '')) }}</span>
+	</div>
+
+	<form method="post">
+		{# With a login plugin's name set, the password was right and only the plugin's own step is left. #}
+		{% if (fuser && !auth_plugin): %}
+		<div class="alert-message error" role="alert"><p>{{ _('Invalid username and/or password! Please try again.') }}</p></div>
+		{% endif %}
+		{% if (auth_message): %}
+		<div class="alert-message notice" role="alert"><p>{{ safe(auth_message) }}</p></div>
+		{% endif %}
+
+		<p>
+			<label for="luci_username">{{ _('Username') }}</label>
+			<input type="text" name="luci_username" id="luci_username" autocomplete="username" autocapitalize="none" value="{{ safe(fuser ?? duser) }}">
+		</p>
+		<p>
+			<label for="luci_password">{{ _('Password') }}</label>
+			<input type="password" name="luci_password" id="luci_password" autocomplete="current-password" autofocus>
+		</p>
+		{% for (let field in auth_fields ?? []): %}
+		<p>
+			<label for="{{ safe(field.name) }}">{{ safe(_(field.label ?? field.name)) }}</label>
+			<input type="{{ safe(field.type ?? 'text') }}" name="{{ safe(field.name) }}" id="{{ safe(field.name) }}"
+				{{ join(' ', map(filter(attributes, (name) => field[name] != null), (name) => `${name}="${safe(field[name])}"`)) }}
+				{{ field.required ? 'required' : '' }}>
+		</p>
+		{% endfor %}
+		{# A plugin's own markup and scripts, which LuCI has checked. #}
+		{{ auth_html ?? '' }}
+		{% for (let asset in auth_assets ?? []): %}
+		{% if (asset.type == 'script'): %}
+		<script src="{{ safe(asset.src) }}"></script>
+		{% endif %}
+		{% endfor %}
+
+		<button type="submit" class="btn primary">{{ _('Log in') }}</button>
+	</form>
+</main>
+
+<script type="application/json" id="forma-https">{{ sprintf('%J', { ports, probe: `${resource}/icons/loading.svg` }) }}</script>
+<script>
+	/* Before the password is sent, move to HTTPS if the router answers there with a certificate this browser accepts. */
+	(() => {
+		const { protocol, hostname, pathname, href } = window.location;
+
+		if (protocol === 'https:') {
+			/* Browsers hold back LuCI's cookie on the way from http to https, so someone already logged in sees this page.
+			   Asking again from https sends it. */
+			if (document.referrer.startsWith('http:') && new URL(document.referrer).hostname === hostname)
+				window.location.replace(href);
+			return;
+		}
+
+		const { ports, probe } = JSON.parse(document.getElementById('forma-https').textContent);
+
+		ports.forEach((port) => {
+			const image = new Image();
+
+			image.onload = () => { window.location = `https://${hostname}:${port}${pathname}`; };
+			image.src = `https://${hostname}:${port}${probe}?${Math.random()}`;
+			setTimeout(() => { image.src = ''; }, 5000);
+		});
+	})();
+</script>
+
+{% include('footer', { blank_page: true }) %}

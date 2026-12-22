@@ -62,7 +62,7 @@
 	</head>
 
 	{% const page = entityencode(join('-', length(ctx.path) ? ctx.path : ctx.request_path), true) %}
-	<body class="lang_{{ dispatcher.lang }}" data-page="{{ page }}">
+	<body class="lang_{{ dispatcher.lang }}{{ blank_page ? '' : ' forma-shell' }}" data-page="{{ page }}">
 		{% if (!blank_page): %}
 		{#
 			The engine swaps pages inside this document, so it has to know what an app leaves on <body>: such a page ends
