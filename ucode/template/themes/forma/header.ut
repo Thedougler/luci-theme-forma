@@ -43,7 +43,10 @@
 				apply();
 			})();
 		</script>
-		<link rel="stylesheet" href="{{ media }}/forma.css">
+		{# The version changes with every package operation: uhttpd sends no Cache-Control, so browsers guess. #}
+		<link rel="stylesheet" href="{{ media }}/tokens.css?v={{ pkgs_update_time }}">
+		<link rel="stylesheet" href="{{ media }}/components.css?v={{ pkgs_update_time }}">
+		<link rel="stylesheet" href="{{ media }}/shell.css?v={{ pkgs_update_time }}">
 		<link rel="icon" href="{{ media }}/logo_48.png" sizes="48x48">
 		<link rel="icon" href="{{ media }}/logo.svg" sizes="any">
 		{% if (dispatched?.css): %}

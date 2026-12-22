@@ -1,0 +1,34 @@
+/* The frame around every page: header, menu, notices and footer. nido can use tokens.css and components.css without it. */
+@layer forma.shell {
+	body { min-height: 100vh; display: flex; flex-direction: column; }
+
+	body > header {
+		position: sticky;
+		top: 0;
+		z-index: 800;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 var(--forma-space-4);
+		padding-inline: var(--forma-space-4);
+		background: var(--forma-color-surface-panel);
+		border-block-end: 1px solid var(--forma-color-border);
+	}
+	header .brand { padding-block: var(--forma-space-3); color: inherit; font-size: var(--forma-text-lg); font-weight: 600; text-decoration: none; }
+	#indicators { margin-inline-start: auto; display: flex; gap: var(--forma-space-2); }
+	[data-indicator] { padding: .1rem .5rem; border: 1px solid var(--forma-color-border-control); border-radius: 1rem; font-size: var(--forma-text-xs); font-weight: 600; }
+	[data-indicator][data-style="active"] { border-color: var(--forma-color-accent); color: var(--forma-color-accent); }
+	[data-indicator][data-clickable] { cursor: pointer; }
+
+	.nav { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+	.nav li { position: relative; }
+	.nav a { display: block; padding: var(--forma-space-3) var(--forma-space-2); color: inherit; text-decoration: none; }
+	.nav a:hover { background: var(--forma-color-surface-recess); }
+	.dropdown-menu { display: none; position: absolute; z-index: 900; min-width: max-content; list-style: none; margin: 0; padding: var(--forma-space-1) 0; background: var(--forma-color-surface-panel); border: 1px solid var(--forma-color-border); border-radius: var(--forma-radius-panel); }
+	.dropdown:is(:hover, :focus-within) > .dropdown-menu { display: block; }
+	.dropdown-menu a { padding: var(--forma-space-2) var(--forma-space-4); }
+
+	#maincontent { width: 100%; max-width: 80rem; margin-inline: auto; padding: var(--forma-space-4); }
+	body > footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--forma-space-3); margin-block-start: auto; padding: var(--forma-space-4); color: var(--forma-color-text-muted); font-size: var(--forma-text-sm); }
+	.breadcrumb { display: flex; gap: var(--forma-space-3); list-style: none; margin: 0; padding: 0; }
+}

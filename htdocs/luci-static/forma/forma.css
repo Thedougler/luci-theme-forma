@@ -1,6 +1,0 @@
-/*
- * Forma stylesheet. Until Forma's own styles replace it (ADR 0007), it borrows luci-theme-bootstrap's, which every stock
- * LuCI install ships. The header sets data-darkmode as Bootstrap does, so its dark rules apply unchanged.
- */
-@import url("../bootstrap/cascade.css");
-@import url("../bootstrap/mobile.css") only screen and (max-device-width: 854px);

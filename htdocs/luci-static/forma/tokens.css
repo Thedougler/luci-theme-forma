@@ -1,0 +1,97 @@
+/*
+ * Forma's tokens (ADR 0007). `--forma-*` is public: apps and nido build on it, and tests/tokens.txt records the list.
+ * `--_forma-*` is private and may change at any time. Colours are pairs: light, then dark (docs/design/direction.md).
+ */
+@layer forma.reset, forma.tokens, forma.base, forma.components, forma.shell;
+
+@layer forma.tokens {
+	:root {
+		color-scheme: light;
+
+		/* Surfaces, from the page up to the controls: depth is a step in brightness, never a shadow. */
+		--forma-color-surface-ground: light-dark(#f4f5f6, #17191c);
+		--forma-color-surface-panel: light-dark(#ffffff, #1f2226);
+		--forma-color-surface-recess: light-dark(#e9ebed, #272b30);
+
+		--forma-color-text: light-dark(#1b1e21, #e6e8ea);
+		--forma-color-text-muted: light-dark(#59626b, #9ba3ab);
+
+		/* Hairlines divide; control borders are what makes a control visible, so they contrast 3:1 or more. */
+		--forma-color-border: light-dark(#d9dcdf, #33383e);
+		--forma-color-border-control: light-dark(#79838c, #747d86);
+
+		/* The one accent: links, focus and the current place. */
+		--forma-color-accent: light-dark(#00757e, #3cc6cf);
+		--forma-color-on-accent: light-dark(#ffffff, #17191c);
+		--forma-color-focus: var(--forma-color-accent);
+
+		/* State. Always beside a word or a shape. */
+		--forma-color-success: light-dark(#1f7a35, #4fbf67);
+		--forma-color-on-success: light-dark(#ffffff, #17191c);
+		--forma-color-warning: light-dark(#8a5a00, #e0a63a);
+		--forma-color-on-warning: light-dark(#ffffff, #17191c);
+		--forma-color-danger: light-dark(#b3261e, #f0675c);
+		--forma-color-on-danger: light-dark(#ffffff, #17191c);
+
+		--forma-space-1: .25rem;
+		--forma-space-2: .5rem;
+		--forma-space-3: .75rem;
+		--forma-space-4: 1rem;
+		--forma-space-5: 1.5rem;
+		--forma-space-6: 2rem;
+
+		--forma-radius-control: 2px;
+		--forma-radius-panel: 6px;
+
+		--forma-font-sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+		--forma-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+		--forma-text-xs: .75rem;
+		--forma-text-sm: .8125rem;
+		--forma-text-md: .9375rem;
+		--forma-text-lg: 1.125rem;
+		--forma-text-xl: 1.3125rem;
+		--forma-text-2xl: 1.625rem;
+
+		--forma-control-height: 2.25rem;
+		--forma-duration: 120ms;
+
+		/*
+		 * Bootstrap's public names. LuCI's own pages and apps read them, most with a fallback that is only right in
+		 * light. tailscale also reads --background-color, which Argon defines.
+		 */
+		--background-color: var(--forma-color-surface-panel);
+		--background-color-high: var(--forma-color-surface-panel);
+		--background-color-medium: var(--forma-color-surface-ground);
+		--background-color-low: var(--forma-color-surface-recess);
+		--text-color-highest: var(--forma-color-text);
+		--text-color-high: var(--forma-color-text);
+		--text-color-medium: var(--forma-color-text-muted);
+		--text-color-low: var(--forma-color-text-muted);
+		--border-color-high: var(--forma-color-border-control);
+		--border-color-medium: var(--forma-color-border);
+		--border-color-low: var(--forma-color-border);
+		--primary-color-high: var(--forma-color-accent);
+		--primary-color-medium: var(--forma-color-accent);
+		--primary-color-low: var(--forma-color-accent);
+		--on-primary-color: var(--forma-color-on-accent);
+		--error-color-high: var(--forma-color-danger);
+		--error-color-medium: var(--forma-color-danger);
+		--error-color-low: var(--forma-color-danger);
+		--on-error-color: var(--forma-color-on-danger);
+		--success-color-high: var(--forma-color-success);
+		--success-color-medium: var(--forma-color-success);
+		--success-color-low: var(--forma-color-success);
+		--on-success-color: var(--forma-color-on-success);
+		--warn-color-high: var(--forma-color-warning);
+		--warn-color-medium: var(--forma-color-warning);
+		--warn-color-low: var(--forma-color-warning);
+		--on-warn-color: var(--forma-color-on-warning);
+		--disabled-opacity: .5;
+		--font-sans: var(--forma-font-sans);
+		--font-mono: var(--forma-font-mono);
+	}
+
+	:root[data-appearance="dark"] {
+		color-scheme: dark;
+	}
+}

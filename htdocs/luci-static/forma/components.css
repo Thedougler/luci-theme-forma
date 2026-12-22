@@ -1,0 +1,477 @@
+/*
+ * Styles for the markup LuCI and its apps emit: elements, then LuCI's own classes. Which classes exist, and the working
+ * parts (dropdowns, tabs, dynamic lists), follow luci-theme-bootstrap's cascade.css (Apache-2.0), the contract every
+ * page is written against. App styles are unlayered, so they win over these.
+ */
+@layer forma.reset {
+	*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+	img, svg { max-width: 100%; }
+	img { height: auto; vertical-align: middle; }
+	table { border-collapse: collapse; }
+	fieldset { border: 0; min-width: 0; }
+	button, input, select, textarea { font: inherit; color: inherit; }
+	ins { text-decoration: none; }
+}
+
+@layer forma.base {
+	html { font-size: 100%; }
+
+	body {
+		background: var(--forma-color-surface-ground);
+		color: var(--forma-color-text);
+		font: var(--forma-text-md) / 1.47 var(--forma-font-sans);
+		overflow-wrap: break-word;
+	}
+
+	a { color: var(--forma-color-accent); text-underline-offset: .15em; }
+	a:not(:hover) { text-decoration-thickness: 1px; }
+
+	:focus-visible { outline: 2px solid var(--forma-color-focus); outline-offset: 2px; }
+
+	h1, h2, h3, h4, h5, h6, legend { font-weight: 600; line-height: 1.25; }
+	h1, h2 { font-size: var(--forma-text-xl); margin-block-end: var(--forma-space-4); }
+	h3, legend { font-size: var(--forma-text-lg); margin-block-end: var(--forma-space-3); }
+	h4, h5, h6 { font-size: var(--forma-text-md); margin-block-end: var(--forma-space-2); }
+	:is(h1, h2, h3, h4, h5, h6) small { color: var(--forma-color-text-muted); font-weight: 400; }
+
+	p, ul, ol, dl, pre { margin-block-end: var(--forma-space-3); }
+	ul, ol { padding-inline-start: 1.5em; }
+	:is(ul, ol) :is(ul, ol) { margin-block-end: 0; }
+	dt { font-weight: 600; }
+	dd { margin-inline-start: var(--forma-space-4); }
+	small { font-size: var(--forma-text-sm); }
+	hr { border: 0; border-block-start: 1px solid var(--forma-color-border); margin-block: var(--forma-space-4); }
+	abbr[title] { cursor: help; }
+
+	code, pre, #syslog { font-family: var(--forma-font-mono); font-size: var(--forma-text-sm); }
+	code { background: var(--forma-color-surface-recess); border-radius: var(--forma-radius-control); padding: .1em .3em; }
+	pre {
+		background: var(--forma-color-surface-recess);
+		border-radius: var(--forma-radius-panel);
+		padding: var(--forma-space-3);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+}
+
+@layer forma.components {
+	/* Sections are the panels a page is made of; one inside another is only a group. */
+	.cbi-map-descr, .cbi-section-descr, .cbi-tab-descr, .cbi-value-description {
+		color: var(--forma-color-text-muted);
+		max-width: 44rem;
+	}
+	.cbi-map-descr, .cbi-section-descr, .cbi-tab-descr { margin-block-end: var(--forma-space-4); }
+	:is(.cbi-map-descr, .cbi-section-descr, .cbi-tab-descr):empty { display: none; }
+	.cbi-section { margin-block-end: var(--forma-space-5); min-width: 0; }
+	.cbi-section:not(.cbi-section .cbi-section, .modal *) {
+		background: var(--forma-color-surface-panel);
+		border: 1px solid var(--forma-color-border);
+		border-radius: var(--forma-radius-panel);
+		padding: var(--forma-space-4);
+	}
+	.cbi-section > :last-child, .cbi-section-node > :last-child { margin-block-end: 0; }
+	.cbi-title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--forma-space-3); }
+	.cbi-title > :is(h2, h3) { flex: 1; }
+
+	/* A setting: its label beside the field, above it when there is no room. */
+	.cbi-value {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--forma-space-1) var(--forma-space-4);
+		margin-block-end: var(--forma-space-4);
+	}
+	.cbi-value-title { flex: 0 1 13rem; padding-block-start: .45rem; font-weight: 600; }
+	.cbi-value-field { flex: 1 1 16rem; min-width: 0; max-width: 100%; }
+	.cbi-value-description { font-size: var(--forma-text-sm); margin-block-start: var(--forma-space-1); }
+	.cbi-value > :is(.cbi-section, .cbi-tblsection) { width: 100%; }
+	.cbi-value-field var { font-style: normal; color: var(--forma-color-accent); }
+	:is(.cbi-value, .cbi-value-field) var:is([data-tooltip], .cbi-tooltip-container) { border-block-end: 1px dotted; cursor: help; }
+
+	input, textarea, select, .cbi-select, .cbi-dropdown:not(.btn, .cbi-button) {
+		width: 20rem;
+		max-width: 100%;
+		min-height: var(--forma-control-height);
+		padding: .3rem .6rem;
+		background: var(--forma-color-surface-recess);
+		border: 1px solid var(--forma-color-border-control);
+		border-radius: var(--forma-radius-control);
+	}
+	textarea { min-height: 6rem; font-family: var(--forma-font-mono); font-size: var(--forma-text-sm); }
+	select[multiple] { min-height: 6rem; }
+	input:is([type="file"], [type="range"], [type="image"]) { width: auto; padding: 0; background: none; border: 0; }
+	::placeholder { color: var(--forma-color-text-muted); opacity: 1; }
+	label[for], .cbi-radio { cursor: pointer; }
+	#localtime { width: 20rem; }
+
+	:is(input, textarea, select, button, .btn, .cbi-dropdown, .cbi-select):is([disabled], .disabled) {
+		opacity: var(--disabled-opacity);
+		cursor: not-allowed;
+	}
+	.cbi-input-invalid, .cbi-value-error input { border-color: var(--forma-color-danger); color: var(--forma-color-danger); }
+
+	input:is([type="checkbox"], [type="radio"]) {
+		appearance: none;
+		display: inline-grid;
+		place-content: center;
+		width: 1.125rem;
+		height: 1.125rem;
+		min-height: 0;
+		padding: 0;
+		vertical-align: -.2em;
+		cursor: pointer;
+	}
+	input[type="radio"] { border-radius: 50%; }
+	input:is([type="checkbox"], [type="radio"])::before { content: ""; width: .7rem; height: .7rem; }
+	input[type="checkbox"]::before { clip-path: polygon(14% 47%, 4% 58%, 38% 92%, 97% 20%, 86% 10%, 37% 70%); }
+	input[type="radio"]::before { border-radius: 50%; width: .45rem; height: .45rem; }
+	input:is([type="checkbox"], [type="radio"]):checked { background: var(--forma-color-accent); border-color: var(--forma-color-accent); }
+	input:is([type="checkbox"], [type="radio"]):checked::before { background: var(--forma-color-on-accent); }
+	:is(.cbi-value-field > .cbi-checkbox, .cbi-value-field > div > .cbi-radio) {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--forma-space-1);
+		min-height: var(--forma-control-height);
+	}
+
+	/* LuCI wraps some native selects to draw their arrow; the native arrow does. */
+	.cbi-select { display: inline-block; padding: 0; }
+	.cbi-select > select { width: 100%; border: 0; background: none; }
+	select option { background: var(--forma-color-surface-panel); color: var(--forma-color-text); }
+
+	.btn, .cbi-button, button:not([class]), input:is([type="button"], [type="submit"], [type="reset"]) {
+		--_forma-btn: var(--forma-color-text);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: auto;
+		max-width: 100%;
+		min-height: var(--forma-control-height);
+		padding: .3rem .9rem;
+		background: var(--forma-color-surface-panel);
+		border: 1px solid var(--forma-color-border-control);
+		border-radius: var(--forma-radius-control);
+		color: var(--_forma-btn);
+		font-weight: 600;
+		line-height: 1.25;
+		text-decoration: none;
+		cursor: pointer;
+	}
+	:is(.btn, .cbi-button, button:not([class])):hover:not([disabled]) { background: var(--forma-color-surface-recess); }
+	:is(.cbi-button-negative, .cbi-button-remove, .cbi-button-reset, .btn.danger), .cbi-section-remove .cbi-button {
+		--_forma-btn: var(--forma-color-danger);
+	}
+	/* The one thing a page or a dialog is for: the text colour turned inside out. */
+	:is(.btn, .cbi-button):is(.primary, .important, .cbi-page-actions .cbi-button-apply, .cbi-page-actions .cbi-button-save:first-child) {
+		--_forma-btn: var(--forma-color-surface-panel);
+		background: var(--forma-color-text);
+		border-color: var(--forma-color-text);
+	}
+	:is(.btn, .cbi-button):is(.primary, .important, .cbi-page-actions .cbi-button-apply):hover:not([disabled]) {
+		background: color-mix(in srgb, var(--forma-color-text) 86%, var(--forma-color-surface-panel));
+	}
+	.cbi-button-negative.important, .btn.danger.important {
+		--_forma-btn: var(--forma-color-on-danger);
+		background: var(--forma-color-danger);
+		border-color: var(--forma-color-danger);
+	}
+	.btn.small { font-size: var(--forma-text-sm); }
+	.close { float: right; }
+
+	.cbi-page-actions, .actions, .button-row, .modal .right {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--forma-space-2);
+		margin-block-start: var(--forma-space-4);
+	}
+	.cbi-page-actions > form { display: contents; }
+	.cbi-page-actions > :not([method="post"], .cbi-button-apply, .cbi-button-negative, .cbi-button-save, .cbi-button-reset) { margin-inline-end: auto; }
+	.cbi-section-create, .cbi-optionals { display: flex; flex-wrap: wrap; align-items: center; gap: var(--forma-space-2); margin-block-start: var(--forma-space-3); }
+	:is(.cbi-section-create, .cbi-optionals) > * { min-width: 0; max-width: 100%; }
+	.control-group { display: inline-flex; flex-wrap: wrap; gap: var(--forma-space-1); max-width: 100%; }
+	.control-group > input { flex: 1 1 8rem; width: 8rem; min-width: 0; }
+
+	/* LuCI's dropdown: a list in the page, which it moves and opens by setting attributes. */
+	.cbi-dropdown { display: inline-flex; position: relative; cursor: pointer; padding: 0; }
+	.cbi-dropdown:not(.btn, .cbi-button) { width: auto; min-width: min(14rem, 100%); padding: 0; }
+	.cbi-dropdown > ul { display: flex; flex: 1; list-style: none; margin: 0; padding: 0; overflow: hidden; min-width: 0; }
+	.cbi-dropdown > ul.preview { display: none; }
+	.cbi-dropdown > ul > li {
+		display: none;
+		flex: 1 1 auto;
+		align-items: center;
+		align-self: center;
+		gap: var(--forma-space-1);
+		min-width: 0;
+		padding: .25rem .6rem;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.cbi-dropdown > ul > li[placeholder] { color: var(--forma-color-text-muted); }
+	.cbi-dropdown > ul > li[display]:not([display="0"]) { border-inline-start: 1px solid var(--forma-color-border); }
+	.cbi-dropdown > ul > li > form { display: none; pointer-events: none; }
+	.cbi-dropdown > ul > li img { max-height: 1.25em; width: auto; }
+	.cbi-dropdown > ul > li .hide-close { display: none; }
+	.cbi-dropdown > :is(.open, .more) { display: flex; align-items: center; padding-inline: .5rem; }
+	.cbi-dropdown > .more { display: none; color: var(--forma-color-text-muted); }
+	.cbi-dropdown:is(.btn, .cbi-button) > .open { align-self: stretch; border-inline-start: 1px solid; }
+	.cbi-dropdown[empty] > ul { max-width: 1px; }
+	.cbi-dropdown > ul > li[display],
+	.cbi-dropdown[open] > ul.preview,
+	.cbi-dropdown[open] > ul.dropdown > li,
+	.cbi-dropdown[multiple] > ul > li > label,
+	.cbi-dropdown[multiple][open] > ul.dropdown > li > form,
+	.cbi-dropdown[multiple]:is([more], [empty]) > .more { display: flex; }
+	.cbi-dropdown[empty] > ul > li, .cbi-dropdown[optional][open] > ul.dropdown > li[placeholder] { display: block; }
+	.cbi-dropdown[open] > ul.dropdown {
+		display: block;
+		position: absolute;
+		z-index: 1100;
+		min-width: 100%;
+		width: max-content;
+		max-width: min(30rem, 90vw);
+		overflow-y: auto;
+		background: var(--forma-color-surface-panel);
+		border: 1px solid var(--forma-color-border-control);
+		border-radius: var(--forma-radius-control);
+		color: var(--forma-color-text);
+	}
+	.cbi-dropdown[open] > ul.dropdown > li { min-height: var(--forma-control-height); border-inline-start: 0; }
+	.cbi-dropdown[open] > ul.dropdown > li .hide-open { display: none; }
+	.cbi-dropdown[open] > ul.dropdown > li .hide-close { display: initial; }
+	.cbi-dropdown[open] > ul.dropdown > li[selected] { box-shadow: inset 3px 0 var(--forma-color-accent); font-weight: 600; }
+	.cbi-dropdown[open] > ul.dropdown > li:is(.focus, :hover) { background: var(--forma-color-surface-recess); }
+	.cbi-dropdown[open] > ul.dropdown > li[unselectable] { opacity: var(--disabled-opacity); }
+	.cbi-dropdown > ul > li > input.create-item-input { width: 100%; }
+
+	.cbi-dynlist { display: inline-flex; flex-direction: column; gap: var(--forma-space-1); width: 20rem; max-width: 100%; }
+	.cbi-dynlist > .item {
+		position: relative;
+		padding: .35rem 2.5rem .35rem .6rem;
+		background: var(--forma-color-surface-recess);
+		border: 1px solid var(--forma-color-border);
+		border-radius: var(--forma-radius-control);
+		overflow-wrap: anywhere;
+		cursor: move;
+	}
+	.cbi-dynlist > .item > span { pointer-events: none; }
+	.cbi-dynlist > .item::after {
+		content: "×";
+		position: absolute;
+		inset: 0 0 0 auto;
+		display: grid;
+		place-content: center;
+		width: 2.25rem;
+		color: var(--forma-color-danger);
+		font-weight: 600;
+		cursor: pointer;
+	}
+	.cbi-dynlist .dragging { opacity: var(--disabled-opacity); }
+	.cbi-dynlist .drag-over { border-block-start-color: var(--forma-color-text); }
+	.cbi-dynlist > .add-item { display: flex; gap: var(--forma-space-1); }
+	.cbi-dynlist > .add-item > :is(input, .cbi-dropdown) { flex: 1 1 auto; min-width: 0; width: auto; }
+
+	/* Tabs, of a page (.tabs) and of a form (.cbi-tabmenu). */
+	.tabs, .cbi-tabmenu {
+		display: flex;
+		gap: var(--forma-space-4);
+		overflow-x: auto;
+		list-style: none;
+		padding: 0;
+		margin-block-end: var(--forma-space-4);
+		border-block-end: 1px solid var(--forma-color-border);
+	}
+	:is(.tabs, .cbi-tabmenu) > li { flex: none; }
+	:is(.tabs, .cbi-tabmenu) > li > a {
+		display: block;
+		padding-block: var(--forma-space-2);
+		border-block-end: 2px solid transparent;
+		color: var(--forma-color-text-muted);
+		text-decoration: none;
+		outline-offset: -2px;
+	}
+	:is(.tabs, .cbi-tabmenu) > li > a:hover { color: var(--forma-color-text); }
+	:is(.tabs > .active, .cbi-tabmenu > .cbi-tab) > a { color: var(--forma-color-text); font-weight: 600; border-color: var(--forma-color-accent); }
+	.cbi-tab-disabled[data-errors] > a::after {
+		content: attr(data-errors);
+		margin-inline-start: .4em;
+		padding-inline: .4em;
+		border-radius: 1em;
+		background: var(--forma-color-danger);
+		color: var(--forma-color-on-danger);
+	}
+	[data-tab-title] { height: 0; overflow: hidden; visibility: hidden; }
+	[data-tab-active="true"] { height: auto; overflow: visible; visibility: visible; }
+
+	/* Tables: LuCI writes them as real tables and as <div>s with the same classes. */
+	.table { display: table; width: 100%; margin-block-end: var(--forma-space-4); position: relative; }
+	.cbi-section .table { margin-block-end: 0; }
+	.tr { display: table-row; }
+	.th, .td, .table :is(th, td) {
+		display: table-cell;
+		padding: var(--forma-space-2) var(--forma-space-3);
+		text-align: start;
+		vertical-align: middle;
+		border-block-start: 1px solid var(--forma-color-border);
+		overflow-wrap: anywhere;
+	}
+	.tr:first-child > :is(.th, .td) { border-block-start: 0; }
+	.th, .tr.table-titles, .cbi-section-table-titles { font-weight: 600; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); overflow-wrap: normal; }
+	.cbi-section-table-descr .th { font-weight: 400; }
+	.cbi-section-table > .tr:not(.table-titles, .cbi-section-table-titles, .placeholder):hover { background: color-mix(in srgb, var(--forma-color-surface-recess) 50%, transparent); }
+	.tr.placeholder { height: 5rem; }
+	.tr.placeholder > .td { position: absolute; inset-inline: 0; text-align: center; padding-block: var(--forma-space-5); color: var(--forma-color-text-muted); }
+	.tr.drag-over-above { box-shadow: inset 0 2px var(--forma-color-accent); }
+	.tr.drag-over-below { box-shadow: inset 0 -2px var(--forma-color-accent); }
+	th[data-sortable-row] { cursor: pointer; }
+	th[data-sort-direction="asc"]::after { content: " ▲"; }
+	th[data-sort-direction="desc"]::after { content: " ▼"; }
+	.td :is(input, select, textarea, .cbi-select, .cbi-dynlist, .cbi-dropdown:not(.btn, .cbi-button)):not([type="checkbox"], [type="radio"]) { width: 100%; min-width: 5rem; }
+	.td.cbi-section-actions { width: 1%; }
+	.td.cbi-section-actions > * { display: flex; justify-content: flex-end; gap: var(--forma-space-1); }
+	:is(.table, .th, .td)[width="33%"] { width: 33%; }
+	:is(.table, .th, .td)[width="100%"] { width: 100%; }
+
+	/* Interfaces, networks and zones. A zone's colour arrives as an inline background: the panel is laid over it as an
+	   image, which leaves a tint the text reads on in light and dark. */
+	.ifacebox { display: inline-flex; flex-direction: column; min-width: 6.5rem; text-align: center; border: 1px solid var(--forma-color-border); border-radius: var(--forma-radius-panel); overflow: hidden; }
+	.ifacebox-head { padding: var(--forma-space-1) var(--forma-space-2); background-color: var(--forma-color-surface-recess); font-weight: 600; }
+	.ifacebox-body { padding: var(--forma-space-2); }
+	.ifacebox-head.active { box-shadow: inset 0 3px var(--forma-color-success); }
+	.zonebadge, .ifacebadge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--forma-space-1); max-width: 100%; padding: .1rem .4rem; border-radius: var(--forma-radius-control); overflow-wrap: normal; }
+	.ifacebadge { border: 1px solid var(--forma-color-border); background: var(--forma-color-surface-panel); }
+	:is(.zonebadge, .ifacebox-head)[style] { background-image: linear-gradient(color-mix(in srgb, var(--forma-color-surface-panel) 72%, transparent) 0 100%); }
+	.zonebadge-empty { border: 1px dashed var(--forma-color-border-control); color: var(--forma-color-text-muted); }
+	.zone-forwards { display: flex; align-items: center; gap: var(--forma-space-2); }
+	.zone-forwards :is(.zone-src, .zone-dest) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--forma-space-1); }
+	.ifacebadge img, .ifacebox img { width: 1.5rem; height: 1.5rem; }
+	.network-status-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--forma-space-3); }
+	.network-status-table .ifacebox { text-align: start; }
+	.network-status-table .ifacebox-body > div { display: flex; flex-wrap: wrap; gap: var(--forma-space-1); margin-block-start: var(--forma-space-2); }
+
+	.cbi-progressbar { position: relative; height: .5rem; margin-block: 1.6em .3em; min-width: 8rem; background: var(--forma-color-surface-recess); border-radius: 1rem; }
+	.cbi-progressbar > div { height: 100%; width: 0; background: var(--forma-color-text-muted); border-radius: inherit; }
+	.cbi-progressbar::before { content: attr(title); position: absolute; inset-block-end: 100%; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: var(--forma-text-sm); white-space: nowrap; }
+
+	/* Messages: the colour is a bar at the side, so the text keeps its contrast. */
+	.alert-message, .cbi-section-error {
+		--_forma-state: var(--forma-color-warning);
+		position: relative;
+		margin-block-end: var(--forma-space-4);
+		padding: var(--forma-space-3) var(--forma-space-4);
+		background: var(--forma-color-surface-panel);
+		border: 1px solid var(--forma-color-border);
+		border-inline-start: 4px solid var(--_forma-state);
+		border-radius: var(--forma-radius-panel);
+	}
+	.alert-message > :last-child { margin-block-end: 0; }
+	.alert-message:is(.error, .danger), .cbi-section-error { --_forma-state: var(--forma-color-danger); }
+	.alert-message.success { --_forma-state: var(--forma-color-success); }
+	.alert-message:is(.notice, .info) { --_forma-state: var(--forma-color-accent); }
+	.alert-message pre { background: none; padding: 0; }
+
+	.label {
+		display: inline-block;
+		padding: .1rem .5rem;
+		border: 1px solid var(--forma-color-border-control);
+		border-radius: 1rem;
+		font-size: var(--forma-text-xs);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+	.label.warning { border-color: var(--forma-color-warning); color: var(--forma-color-warning); }
+	.label.success { border-color: var(--forma-color-success); color: var(--forma-color-success); }
+	.label:is(.important, .notice) { border-color: var(--forma-color-accent); color: var(--forma-color-accent); }
+
+	.cbi-tooltip-container { cursor: help; }
+	.cbi-tooltip { position: absolute; z-index: 1000; left: -10000px; max-width: 90vw; padding: var(--forma-space-1) var(--forma-space-2); white-space: pre-wrap; opacity: 0; background: var(--forma-color-surface-panel); color: var(--forma-color-text); border: 1px solid var(--forma-color-border-control); border-radius: var(--forma-radius-control); }
+	.cbi-tooltip-container:is(:hover, :focus-within) .cbi-tooltip:not(:empty) { left: auto; opacity: 1; }
+	.cbi-title-ref { color: var(--forma-color-accent); }
+
+	#modal_overlay { position: fixed; inset: 0; z-index: 900; overflow: auto; padding: var(--forma-space-3); background: rgb(0 0 0 / .6); visibility: hidden; opacity: 0; }
+	body.modal-overlay-active { overflow: hidden; }
+	body.modal-overlay-active #modal_overlay { visibility: visible; opacity: 1; }
+	.modal { width: 100%; max-width: 40rem; margin: 5vh auto; padding: var(--forma-space-5); background: var(--forma-color-surface-panel); border: 1px solid var(--forma-color-border); border-radius: var(--forma-radius-panel); }
+	.modal:is(.cbi-modal, .uci-dialog) { max-width: 60rem; }
+	.modal.alert-message { border-inline-start: 4px solid var(--_forma-state); }
+	.modal > :is(pre, textarea) { width: 100%; max-height: 60vh; overflow: auto; }
+
+	/* Pending changes: what each colour means is spelled out in LuCI's own legend. */
+	.uci-change-list { white-space: pre-wrap; }
+	.uci-dialog :is(ins, del, var) { display: block; font: var(--forma-text-sm) / 1.5 var(--forma-font-mono); text-decoration: none; overflow-wrap: anywhere; }
+	.uci-dialog div > :is(ins, del, var) { margin-block-end: 2px; padding: .15rem .5rem; background: var(--forma-color-surface-recess); border-inline-start: 3px solid var(--forma-color-border-control); }
+	.uci-dialog :is(div, var) > ins { background: color-mix(in srgb, var(--forma-color-success) 16%, transparent); border-color: var(--forma-color-success); }
+	.uci-dialog :is(div, var) > del { background: color-mix(in srgb, var(--forma-color-danger) 16%, transparent); border-color: var(--forma-color-danger); }
+	.uci-change-legend { display: flex; flex-wrap: wrap; gap: var(--forma-space-3); margin-block-end: var(--forma-space-3); }
+	.uci-change-legend-label { display: flex; align-items: center; gap: var(--forma-space-1); }
+	.uci-change-legend-label > :is(ins, del, var) { width: 1.25rem; height: 1.25rem; padding: 0; margin: 0; }
+
+	.cbi-filebrowser { display: flex; flex-direction: column; max-width: 100%; height: 0; overflow: hidden; visibility: hidden; border-radius: var(--forma-radius-panel); }
+	.cbi-filebrowser.open { height: auto; overflow: visible; visibility: visible; border: 1px solid var(--forma-color-border-control); padding: var(--forma-space-2); }
+	.cbi-filebrowser > ul { list-style: none; padding: 0; }
+	.cbi-filebrowser > ul > li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--forma-space-1); }
+	.cbi-filebrowser > ul > li > div:first-child { flex: 1 1 10rem; overflow-wrap: anywhere; }
+	.cbi-filebrowser .upload { display: flex; flex-wrap: wrap; gap: var(--forma-space-1); }
+
+	.spinning { position: relative; padding-inline-start: 2.25rem; }
+	.spinning::before {
+		content: "";
+		position: absolute;
+		inset-inline-start: .6rem;
+		inset-block-start: calc(50% - .5rem);
+		width: 1rem;
+		height: 1rem;
+		border: 2px solid;
+		border-inline-end-color: transparent;
+		border-radius: 50%;
+		animation: forma-spin 1s linear infinite;
+	}
+	#view > .spinning:first-child { width: max-content; margin: 15vh auto; }
+
+	/* Charts and diagrams that apps draw for a white page. */
+	#view div[style] > svg { background: var(--forma-color-surface-panel); }
+	#syslog { width: 100%; }
+
+	.left { text-align: left; }
+	.right { text-align: right; }
+	.center { text-align: center; }
+	.top { vertical-align: top; }
+	.middle { vertical-align: middle; }
+	.bottom { vertical-align: bottom; }
+	.pull-left { float: left; }
+	.pull-right { float: right; }
+	.nowrap:not(span) { white-space: nowrap; }
+	/* LuCI hides by this class whatever else an element is, so it has to outweigh every rule above. */
+	.hidden.hidden.hidden.hidden { display: none; }
+
+	@media (width < 48rem) {
+		/* iOS zooms into any field with text smaller than this. */
+		input, select, textarea { font-size: 1rem; }
+		.hide-sm, .hide-xs { display: none; }
+
+		/* A row becomes a block of labelled values. */
+		.table, .table > :is(tbody, thead) { display: block; }
+		.tr:not(.placeholder) {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+			gap: var(--forma-space-2) var(--forma-space-3);
+			padding-block: var(--forma-space-3);
+			border-block-start: 1px solid var(--forma-color-border);
+		}
+		.tr:first-child { border-block-start: 0; }
+		.tr:is(.table-titles, .cbi-section-table-titles, .cbi-section-table-descr) { display: none; }
+		.table :is(.th, .td, th, td) { display: block; width: auto; padding: 0; border: 0; min-width: 0; }
+		:is(.tr[data-title], .td[data-title])::before { content: attr(data-title); display: block; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); }
+		.cbi-progressbar::before { font-size: var(--forma-text-xs); }
+		.td.cbi-section-actions { grid-column: 1 / -1; }
+		.td.cbi-section-actions > * { flex-wrap: wrap; justify-content: flex-start; }
+		.modal { padding: var(--forma-space-4); margin-block: var(--forma-space-3); }
+	}
+
+	@keyframes forma-spin { to { transform: rotate(1turn); } }
+
+	@media (prefers-reduced-motion: reduce) {
+		.spinning::before { animation-duration: 4s; }
+	}
+}
