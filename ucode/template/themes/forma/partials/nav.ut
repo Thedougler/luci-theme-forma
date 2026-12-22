@@ -1,0 +1,33 @@
+{#
+ The navigation map (ADR 0010): every /usr/share/forma/nav.d/*.json merged, in the order of the file names. A later file
+ adds destinations and rules, and replaces those with the same id or path. forma-nav.js reads the result.
+-#}
+{%
+	const map = { destinations: {}, rules: {} };
+
+	/* A template that throws makes LuCI switch the theme without a word, so one bad file must only lose itself. */
+	try {
+		const fs = require('fs');
+
+		for (let file in sort(fs.glob('/usr/share/forma/nav.d/*.json') ?? [])) {
+			try {
+				const part = json(fs.readfile(file));
+
+				for (let entry in (type(part?.destinations) == 'array') ? part.destinations : [])
+					if (type(entry?.id) == 'string')
+						map.destinations[entry.id] = { ...(map.destinations[entry.id] ?? {}), ...entry };
+
+				for (let rule in (type(part?.rules) == 'array') ? part.rules : [])
+					if (type(rule?.path) == 'string' && type(rule?.to) == 'string')
+						map.rules[rule.path] = rule;
+			}
+			catch (e) {
+				warn(`forma: ${file}: ${e.message}\n`);
+			}
+		}
+	}
+	catch (e) {
+		warn(`forma: the navigation map can't be read: ${e.message}\n`);
+	}
+-%}
+<script type="application/json" id="forma-nav">{{ replace(sprintf('%J', map), /</g, '\\u003c') }}</script>

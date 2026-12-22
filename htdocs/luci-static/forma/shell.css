@@ -1,34 +1,85 @@
-/* The frame around every page: header, menu, notices and footer. nido can use tokens.css and components.css without it. */
+/* The frame around every page: the rail, which is a drawer on a phone, the bar and the footer. nido can use tokens.css and
+   components.css without it. */
 @layer forma.shell {
-	body { min-height: 100vh; display: flex; flex-direction: column; }
+	body {
+		display: grid;
+		grid-template: auto 1fr / 15.5rem minmax(0, 1fr);
+		grid-template-areas: "rail bar" "rail main";
+		min-height: 100vh;
+	}
 
-	body > header {
+	.forma-icon { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+	.forma-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	.forma-skip { position: fixed; z-index: 1200; inset: var(--forma-space-2) auto auto var(--forma-space-2); padding: var(--forma-space-2) var(--forma-space-4); background: var(--forma-color-surface-panel); border: 1px solid var(--forma-color-border-control); }
+	.forma-skip:not(:focus) { inset-block-start: -10rem; }
+
+	#forma-rail {
+		grid-area: rail;
 		position: sticky;
 		top: 0;
-		z-index: 800;
+		height: 100vh;
+		overflow-y: auto;
 		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0 var(--forma-space-4);
-		padding-inline: var(--forma-space-4);
+		flex-direction: column;
+		padding: var(--forma-space-5) var(--forma-space-3) var(--forma-space-3);
 		background: var(--forma-color-surface-panel);
-		border-block-end: 1px solid var(--forma-color-border);
+		border-inline-end: 1px solid var(--forma-color-border);
 	}
-	header .brand { padding-block: var(--forma-space-3); color: inherit; font-size: var(--forma-text-lg); font-weight: 600; text-decoration: none; }
-	#indicators { margin-inline-start: auto; display: flex; gap: var(--forma-space-2); }
-	[data-indicator] { padding: .1rem .5rem; border: 1px solid var(--forma-color-border-control); border-radius: 1rem; font-size: var(--forma-text-xs); font-weight: 600; }
+	/* :where(): the id would outweigh every class below. */
+	:where(#forma-rail) :is(ul, section) { margin: 0; padding: 0; list-style: none; }
+	:where(#forma-rail) a { color: inherit; text-decoration: none; border-radius: var(--forma-radius-control); outline-offset: -2px; }
+
+	/* The nameplate is the one display-size thing: the device's name and model, as on its case. */
+	.forma-name { font-weight: 600; line-height: 1.15; overflow-wrap: anywhere; }
+	.forma-nameplate { display: block; padding: 0 var(--forma-space-3) var(--forma-space-5); }
+	.forma-nameplate > span { display: block; }
+	.forma-nameplate .forma-name { font-size: var(--forma-text-2xl); }
+	.forma-model { margin-block-start: var(--forma-space-1); color: var(--forma-color-text-muted); font-size: var(--forma-text-sm); }
+
+	.forma-destination > a, .forma-logout { display: flex; align-items: center; gap: var(--forma-space-3); padding: .55rem var(--forma-space-3); }
+	:where(#forma-rail) a:hover { background: var(--forma-color-surface-recess); }
+	.forma-destination > [aria-current] { font-weight: 600; }
+	.forma-destination > [aria-current] .forma-icon { color: var(--forma-color-accent); }
+	.forma-pages { padding-block: 0 var(--forma-space-3); }
+	.forma-pages h2 { margin: var(--forma-space-2) 0 0; padding-inline-start: 2.75rem; font-size: var(--forma-text-xs); font-weight: 400; color: var(--forma-color-text-muted); }
+	.forma-pages a { display: block; padding: .3rem var(--forma-space-3) .3rem 2.75rem; font-size: var(--forma-text-sm); }
+	.forma-pages [aria-current] { color: var(--forma-color-accent); font-weight: 600; box-shadow: inset 2px 0 var(--forma-color-accent); }
+	.forma-pages small { color: var(--forma-color-text-muted); font-weight: 400; }
+	.forma-logout { margin-block-start: auto; }
+
+	.forma-bar { grid-area: bar; position: sticky; top: 0; z-index: 800; display: flex; align-items: center; gap: var(--forma-space-3); min-height: 3rem; padding-inline: var(--forma-space-5); background: var(--forma-color-surface-ground); }
+	.forma-bar > :is(.forma-button, .forma-name) { display: none; }
+	.forma-button { display: inline-grid; place-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--forma-radius-control); background: none; cursor: pointer; }
+
+	#indicators { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--forma-space-2); margin-inline-start: auto; }
+	[data-indicator] { padding: .1rem .6rem; border: 1px solid var(--forma-color-border-control); border-radius: 1rem; font-size: var(--forma-text-xs); font-weight: 600; line-height: 1.5rem; white-space: nowrap; }
 	[data-indicator][data-style="active"] { border-color: var(--forma-color-accent); color: var(--forma-color-accent); }
 	[data-indicator][data-clickable] { cursor: pointer; }
 
-	.nav { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
-	.nav li { position: relative; }
-	.nav a { display: block; padding: var(--forma-space-3) var(--forma-space-2); color: inherit; text-decoration: none; }
-	.nav a:hover { background: var(--forma-color-surface-recess); }
-	.dropdown-menu { display: none; position: absolute; z-index: 900; min-width: max-content; list-style: none; margin: 0; padding: var(--forma-space-1) 0; background: var(--forma-color-surface-panel); border: 1px solid var(--forma-color-border); border-radius: var(--forma-radius-panel); }
-	.dropdown:is(:hover, :focus-within) > .dropdown-menu { display: block; }
-	.dropdown-menu a { padding: var(--forma-space-2) var(--forma-space-4); }
+	#maincontent { grid-area: main; display: flex; flex-direction: column; min-width: 0; padding: 0 var(--forma-space-5) var(--forma-space-4); outline: none; }
+	.forma-content { flex: 1; width: 100%; max-width: 80rem; min-width: 0; }
+	#maincontent > footer { display: flex; flex-wrap: wrap; gap: var(--forma-space-4); padding-block-start: var(--forma-space-6); font-size: var(--forma-text-sm); }
+	#maincontent > footer :is(a, span) { color: var(--forma-color-text-muted); }
 
-	#maincontent { width: 100%; max-width: 80rem; margin-inline: auto; padding: var(--forma-space-4); }
-	body > footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--forma-space-3); margin-block-start: auto; padding: var(--forma-space-4); color: var(--forma-color-text-muted); font-size: var(--forma-text-sm); }
-	.breadcrumb { display: flex; gap: var(--forma-space-3); list-style: none; margin: 0; padding: 0; }
+	#forma-scrim { display: none; }
+
+	@media (width < 64rem) {
+		body { grid-template: auto 1fr / minmax(0, 1fr); grid-template-areas: "bar" "main"; }
+
+		.forma-bar { padding-inline: var(--forma-space-1) var(--forma-space-4); min-height: 3.25rem; background: var(--forma-color-surface-panel); border-block-end: 1px solid var(--forma-color-border); }
+		.forma-bar > .forma-button { display: inline-grid; }
+		.forma-bar > .forma-name { display: block; color: inherit; font-size: var(--forma-text-lg); text-decoration: none; }
+
+		#forma-rail { position: fixed; z-index: 1000; inset: 0 auto 0 0; width: min(20rem, 85vw); height: auto; visibility: hidden; transform: translateX(-100%); }
+		.forma-drawer-open #forma-rail { visibility: visible; transform: none; transition: transform var(--forma-duration) ease-out; }
+		.forma-drawer-open #forma-scrim { display: block; position: fixed; z-index: 900; inset: 0; background: rgb(0 0 0 / .6); }
+		.forma-drawer-open { overflow: hidden; }
+		.forma-pages a { padding-block: .6rem; font-size: var(--forma-text-md); }
+
+		#maincontent { padding: var(--forma-space-4); }
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.forma-drawer-open #forma-rail { transition: none; }
+	}
 }

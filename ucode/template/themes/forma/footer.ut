@@ -7,18 +7,19 @@
 -#}
 
 		{% if (!blank_page): %}
-		</div>
-		<footer>
-			<span>
+			</div>
+			<footer>
 				<a href="{{ entityencode(version.disturl ?? '#', true) }}" target="_blank" rel="noreferrer">
-					{{ version.distname }} {{ version.distversion }}</a>
+					{{ entityencode(version.distname, true) }} {{ entityencode(version.distversion, true) }}</a>
 				{% if (lua_active): %}
-					&middot; {{ _('Lua compatibility mode active') }}
+					<span>{{ _('Lua compatibility mode active') }}</span>
 				{% endif %}
-			</span>
-			<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
-		</footer>
+			</footer>
+		</main>
+		{# An error page can have no session, and then no menu. #}
+		{% if (ctx.authsession): %}
 		<script>L.require('menu-forma')</script>
+		{% endif %}
 		{% endif %}
 	</body>
 </html>

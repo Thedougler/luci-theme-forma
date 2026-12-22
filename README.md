@@ -2,7 +2,7 @@
 
 Forma is a modern theme for OpenWrt's LuCI web interface. It is a standard LuCI theme package that installs, upgrades and removes like any other.
 
-> Status: in development, with no release yet. Its shell and navigation are still to come. What it will be, and why, is in [docs/foundation.md](docs/foundation.md).
+> Status: in development, with no release yet. What it will be, and why, is in [docs/foundation.md](docs/foundation.md).
 
 ## Install
 
@@ -45,8 +45,9 @@ When a pull request changes the theme, its tests or the scripts they use, CI run
 |---|---|
 | `Makefile` | Package definition (luci.mk) |
 | `htdocs/luci-static/forma/` | Styles and images |
-| `htdocs/luci-static/resources/menu-forma.js` | Navigation |
-| `ucode/template/themes/forma/` | Page header and footer templates |
+| `htdocs/luci-static/resources/` | The shell's JavaScript |
+| `root/usr/share/forma/nav.d/` | Which destination holds each LuCI page |
+| `ucode/template/themes/forma/` | Page header and footer templates, with the shell |
 | `root/etc/uci-defaults/` | Registers the theme on install |
 | `ci/` | Package build, test routers, release |
 | `mise.toml` | Pinned tools and every check; `mise run ci` runs the ones that need no Docker |

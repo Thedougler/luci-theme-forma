@@ -10,6 +10,7 @@
 	import { getuid, getspnam } from 'luci.core';
 
 	const boardinfo = ubus.call('system', 'board') ?? {};
+	const hostname = entityencode(striptags(boardinfo.hostname ?? 'OpenWrt'), true);
 
 	http.prepare_content('text/html; charset=UTF-8');
 -%}
@@ -18,7 +19,7 @@
 <html lang="{{ dispatcher.lang }}">
 	<head>
 		<meta charset="utf-8">
-		<title>{{ striptags(`${boardinfo.hostname ?? '?'}${dispatched?.title ? ` | ${_(dispatched.title)}` : ''}`) }}</title>
+		<title>{{ hostname }}{{ dispatched?.title ? ` | ${entityencode(striptags(_(dispatched.title)), true)}` : '' }}</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="color-scheme" content="light dark">
 		<meta name="darkreader-lock">
@@ -59,15 +60,40 @@
 		<script src="{{ resource }}/cbi.js"></script>
 	</head>
 
-	<body class="lang_{{ dispatcher.lang }}" data-page="{{ entityencode(join('-', length(ctx.request_path) ? ctx.request_path : ctx.path), true) }}">
+	{% const page = entityencode(join('-', length(ctx.path) ? ctx.path : ctx.request_path), true) %}
+	<body class="lang_{{ dispatcher.lang }}" data-page="{{ page }}">
 		{% if (!blank_page): %}
-		<header>
-			<a class="brand" href="/">{{ striptags(boardinfo.hostname ?? '?') }}</a>
-			<ul class="nav" id="topmenu" style="display:none"></ul>
-			<div id="indicators" class="pull-right"></div>
+		{% include('themes/forma/partials/icons') %}
+		{% include('themes/forma/partials/nav') %}
+		<a class="forma-skip" href="#maincontent">{{ _('Skip to content') }}</a>
+
+		{# LuCI finds #indicators once and keeps it, so there is one, in the bar that every page and width shows. #}
+		<header class="forma-bar">
+			<button type="button" class="forma-button" id="forma-menu" aria-expanded="false" aria-controls="forma-rail" aria-label="{{ _('Menu') }}">
+				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-menu"/></svg>
+			</button>
+			<a class="forma-name" href="{{ dispatcher.build_url() }}">{{ hostname }}</a>
+			<div id="indicators"></div>
 		</header>
 
-		<div id="maincontent" class="container">
+		<nav id="forma-rail" aria-label="{{ _('Menu') }}">
+			<a class="forma-nameplate" href="{{ dispatcher.build_url() }}">
+				<span class="forma-name">{{ hostname }}</span>
+				<span class="forma-model">{{ entityencode(striptags(boardinfo.model ?? ''), true) }}</span>
+			</a>
+			<ul id="topmenu"></ul>
+			{% if (dispatcher.lookup('admin/logout')): %}
+			<a class="forma-logout" href="{{ dispatcher.build_url('admin/logout') }}">
+				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-logout"/></svg>
+				<span>{{ _('Log out') }}</span>
+			</a>
+			{% endif %}
+		</nav>
+		<div id="forma-scrim"></div>
+
+		<main id="maincontent" tabindex="-1">
+			<h1 class="forma-sr" id="forma-title">{{ entityencode(striptags(dispatched?.title ? _(dispatched.title) : boardinfo.hostname ?? 'OpenWrt'), true) }}</h1>
+			<div class="forma-content" data-page="{{ page }}">
 			{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}
 				<div class="alert-message warning">
 					<h4>{{ _('No password set!') }}</h4>

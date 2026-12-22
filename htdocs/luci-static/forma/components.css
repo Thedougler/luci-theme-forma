@@ -317,7 +317,7 @@
 		overflow-wrap: anywhere;
 	}
 	.tr:first-child > :is(.th, .td) { border-block-start: 0; }
-	.th, .tr.table-titles, .cbi-section-table-titles { font-weight: 600; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); overflow-wrap: normal; }
+	.table .th, .tr.table-titles, .cbi-section-table-titles { font-weight: 600; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); overflow-wrap: normal; }
 	.cbi-section-table-descr .th { font-weight: 400; }
 	.cbi-section-table > .tr:not(.table-titles, .cbi-section-table-titles, .placeholder):hover { background: color-mix(in srgb, var(--forma-color-surface-recess) 50%, transparent); }
 	.tr.placeholder { height: 5rem; }
