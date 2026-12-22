@@ -1,6 +1,6 @@
 # One theme entry, appearance chosen per browser
 
-Forma registers a single UCI theme, `Forma`. The shell's light/dark/system switch saves each browser's choice in `localStorage`, and the default is system.
+Forma registers one UCI theme, `Forma`. The shell's light/dark/system switch saves each browser's choice in `localStorage`, and the default is system.
 
 An inline script in `<head>` runs before the stylesheets, including on the login page. It resolves the appearance, then sets:
 
@@ -12,8 +12,8 @@ Storage access is wrapped in try/catch. Nick decided this on 2026-12-21.
 
 ## Considered Options
 
-- **Keep FormaLight and FormaDark as UCI router defaults, with the switch overriding them per browser.** This was the research recommendation. Nick chose one entry instead. No release has shipped yet, so dropping the variants costs only test-router state.
-- **A switch that writes UCI.** Rejected: it needs the `luci-mod-system-config` ACL, shows up as a pending change, and changes the setting for every admin.
+- **Keep FormaLight and FormaDark as UCI router defaults, with the switch overriding them per browser.** This was the research recommendation. Nick chose one entry instead. There is no release yet, so dropping the variants costs only test-router state.
+- **A switch that writes UCI.** Rejected because it changes the setting for every admin and shows up as a pending change. It also needs the `luci-mod-system-config` ACL.
 
 ## Consequences
 

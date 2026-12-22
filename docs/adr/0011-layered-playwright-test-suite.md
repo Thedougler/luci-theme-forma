@@ -12,7 +12,7 @@ Forma is tested on disposable `openwrt/rootfs` routers (25.12, main and the Flin
    - spinner gone;
    - no Forma errors;
    - no horizontal overflow at 320 px.
-3. **Visual regression**: committed per-router baselines, with volatile content masked, the clock frozen and polling stopped. Blocking on 25.12 and the twin; advisory on main.
+3. **Visual regression** against committed per-router baselines. Volatile content is masked, and the clock and polling are stopped. Blocking on 25.12 and the twin. Advisory on main.
 4. **Accessibility**:
    - axe at WCAG 2.2 AA, with zero tolerance inside Forma-owned regions and for contrast;
    - keyboard and focus checks;
@@ -30,9 +30,9 @@ Nick decided this on 2026-12-21.
 
 ## Considered Options
 
-- **The current `screenshots.mjs` with a human eyeballing 216 images.** Rejected: it can't fail on a visual regression, and it passed `admin/status/syslog`, which 404s on every target.
+- **The current `screenshots.mjs` with a human eyeballing 216 images.** Rejected because it can't fail on a visual regression. It passed `admin/status/syslog`, which 404s on every target.
 - **reg-cli diffing against the last green main artifact.** Rejected: baselines are invisible in review, and it adds a second diff engine.
-- **Lost Pixel, BackstopJS.** Rejected: Lost Pixel is archived, and BackstopJS has had no release since 2024-09.
+- **Lost Pixel, BackstopJS.** Rejected, because Lost Pixel is archived, and BackstopJS has had no release since 2024-09.
 
 ## Consequences
 
