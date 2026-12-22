@@ -55,4 +55,4 @@ When a pull request changes the theme, its tests or the scripts they use, CI run
 
 ## License
 
-Apache-2.0. The page templates derive from LuCI's Bootstrap theme, and the navigation engine is [Footstrap](https://github.com/VizzleTF/luci-theme-footstrap)'s, both Apache-2.0. The icons are [Lucide](https://lucide.dev)'s, ISC.
+Apache-2.0. The page templates derive from LuCI's Bootstrap theme, and the navigation engine is [Footstrap](https://github.com/VizzleTF/luci-theme-footstrap)'s, both Apache-2.0. The icons are [Lucide](https://lucide.dev)'s, ISC. The fonts are [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) Next and Mono, SIL Open Font License 1.1.

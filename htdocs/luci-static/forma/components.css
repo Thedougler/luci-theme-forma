@@ -305,6 +305,7 @@
 	[data-tab-active="true"] { height: auto; overflow: visible; visibility: visible; }
 
 	/* Tables: LuCI writes them as real tables and as <div>s with the same classes. */
+	.table, .cbi-progressbar, .ifacebadge { font-variant-numeric: tabular-nums; }
 	.table { display: table; width: 100%; margin-block-end: var(--forma-space-4); position: relative; }
 	.cbi-section .table { margin-block-end: 0; }
 	.tr { display: table-row; }
@@ -332,6 +333,14 @@
 	.td.cbi-section-actions > * { display: flex; justify-content: flex-end; gap: var(--forma-space-1); }
 	:is(.table, .th, .td)[width="33%"] { width: 33%; }
 	:is(.table, .th, .td)[width="100%"] { width: 100%; }
+
+	/* Values the machine owns: LuCI names a table's cells and a form's fields after the option they hold. */
+	:is(.td, .cbi-value):is([data-name$="mac"], [data-name$="macaddr"], [data-name^="ip"], [data-name$="addr"], [data-name="netmask"], [data-name="broadcast"], [data-name="gateway"],
+		[data-name="target"], [data-name="source"], [data-name="dns"], [data-name="duid"], [data-name="hostid"], [data-name="ifname"], [data-name="device"])
+		:is(input, .cbi-dynlist > .item, .cbi-dropdown),
+	.td:is([data-name$="mac"], [data-name$="macaddr"], [data-name^="ip"], [data-name$="addr"], [data-name="netmask"], [data-name="broadcast"], [data-name="gateway"]) {
+		font-family: var(--forma-font-mono);
+	}
 
 	/* Interfaces, networks and zones. A zone's colour arrives as an inline background: the panel is laid over it as an
 	   image, which leaves a tint the text reads on in light and dark. */

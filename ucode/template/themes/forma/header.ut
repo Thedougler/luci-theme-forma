@@ -73,6 +73,7 @@
 			})();
 		</script>
 		{# The version changes with every package operation: uhttpd sends no Cache-Control, so browsers guess. #}
+		<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ media }}/fonts/atkinson-next-latin.woff2">
 		<link rel="stylesheet" data-forma-shell href="{{ media }}/tokens.css?v={{ pkgs_update_time }}">
 		<link rel="stylesheet" data-forma-shell href="{{ media }}/components.css?v={{ pkgs_update_time }}">
 		<link rel="stylesheet" data-forma-shell href="{{ media }}/shell.css?v={{ pkgs_update_time }}">

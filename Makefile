@@ -9,7 +9,7 @@ PKG_NAME:=luci-theme-forma
 LUCI_NAME:=luci-theme-forma
 PKG_VERSION:=0.0.1
 PKG_RELEASE:=1
-PKG_LICENSE:=Apache-2.0
+PKG_LICENSE:=Apache-2.0 OFL-1.1 ISC
 PKG_LICENSE_FILES:=LICENSE
 
 LUCI_TITLE:=Forma theme
