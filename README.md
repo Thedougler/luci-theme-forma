@@ -2,17 +2,27 @@
 
 Forma is a modern theme for OpenWrt's LuCI web interface. It is a standard LuCI theme package that installs, upgrades and removes like any other.
 
-> Status: in development, with no release yet. The decisions behind it are in [docs/adr/](docs/adr/).
+> Status: in development. The decisions behind it are in [docs/adr/](docs/adr/).
 
 ## Install
 
-Download the package for your release from [Releases](https://github.com/Thedougler/luci-theme-forma/releases) and install it:
+Forma needs OpenWrt 25.12 or later with LuCI. Connect to the router over SSH (`ssh root@***REMOVED***`) and run:
 
 ```sh
-apk add --allow-untrusted luci-theme-forma-*.apk   # OpenWrt 25.12 and later
+cd /tmp
+url=https://github.com/Thedougler/luci-theme-forma/releases/latest/download
+wget -O SHA256SUMS "$url/SHA256SUMS"
+package=$(awk '{print $2}' SHA256SUMS)
+wget -O "$package" "$url/$package"
+sha256sum -c SHA256SUMS && apk add --allow-untrusted "./$package"
 ```
 
-A fresh install selects Forma. On an upgrade, or to switch back to it, choose **Forma** under **System > System > Language and Style**. Forma follows your system's light or dark appearance until you choose one at the bottom of the rail, the column that lists the pages; the choice is kept in your browser. On a phone or tablet, the menu button in the header opens the rail as a drawer. Press Ctrl+K, or ⌘K on a Mac, to find any page by name. Removing the package switches LuCI back to Bootstrap.
+These commands download the package from the latest [release](https://github.com/Thedougler/luci-theme-forma/releases), compare it with its checksum and install it. The package isn't signed with a key your router trusts, so `apk` needs `--allow-untrusted`.
+
+- **To upgrade**, run the same commands again. The router keeps the theme it uses.
+- **To remove it**, run `apk del luci-theme-forma`. LuCI switches back to Bootstrap.
+
+A fresh install selects Forma. To switch back to it later, choose **Forma** under **System > System > Language and Style**. Forma follows your system's light or dark appearance until you choose one at the bottom of the rail, the column that lists the pages; the choice is kept in your browser. On a phone or tablet, the menu button in the header opens the rail as a drawer. Press Ctrl+K, or ⌘K on a Mac, to find any page by name.
 
 ## Build
 
