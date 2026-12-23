@@ -118,6 +118,57 @@ function wireAppearance() {
 	show();
 }
 
+/* LuCI's dialogs cover the page but leave it in reach of the Tab key, and don't give focus back when they close. */
+function wireDialogs() {
+	const behind = document.querySelectorAll('.forma-skip, .forma-bar, #forma-rail, #maincontent');
+	let opener = null;
+	let open = false;
+
+	document.addEventListener('focusin', (ev) => {
+		if (!open && !ev.target.closest('#modal_overlay'))
+			opener = ev.target;
+	});
+
+	new MutationObserver(() => {
+		if (open === document.body.classList.contains('modal-overlay-active'))
+			return;
+
+		open = !open;
+		behind.forEach((part) => { part.inert = open; });
+
+		if (!open && document.activeElement === document.body && opener?.isConnected)
+			opener.focus();
+	}).observe(document.body, { attributes: true, attributeFilter: [ 'class' ] });
+}
+
+/* The palette's code is fetched when it is first opened. LuCI may bring a palette of its own on the same keys; then Forma
+ * offers none (https://github.com/openwrt/luci/pull/9284). */
+function wireSearch() {
+	if (ui.commandPalette)
+		return;
+
+	const open = () => {
+		/* A dialog of LuCI's may hold unsaved edits. */
+		if (document.body.classList.contains('modal-overlay-active'))
+			return;
+
+		setDrawer(false);
+		L.require('forma-palette').then((palette) => palette.open(destinations, tree));
+	};
+
+	document.querySelectorAll('.forma-search').forEach((button) => {
+		button.hidden = false;
+		button.addEventListener('click', open);
+	});
+	document.querySelector('.forma-search kbd').textContent = /Mac|iP(hone|ad)/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
+	document.addEventListener('keydown', (ev) => {
+		if (!ev.defaultPrevented && (ev.ctrlKey || ev.metaKey) && !ev.altKey && !ev.shiftKey && ev.key.toLowerCase() === 'k') {
+			ev.preventDefault();
+			open();
+		}
+	});
+}
+
 function renderChrome() {
 	renderRail();
 	renderTabs();
@@ -130,7 +181,9 @@ return baseclass.extend({
 		tree = menu;
 		destinations = nav.build(menu, nav.map());
 		wireDrawer();
+		wireDialogs();
 		wireAppearance();
+		wireSearch();
 		renderChrome();
 	}
 });

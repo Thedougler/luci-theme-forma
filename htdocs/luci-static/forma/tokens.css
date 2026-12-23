@@ -129,6 +129,11 @@
 		--forma-font-mono: var(--_forma-system-mono);
 	}
 
+	/* A finger needs more than a mouse pointer. */
+	@media (width < 48rem), (pointer: coarse) {
+		:root { --forma-control-height: 2.75rem; }
+	}
+
 	:root[data-appearance="dark"] {
 		color-scheme: dark;
 	}

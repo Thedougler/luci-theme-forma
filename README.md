@@ -12,7 +12,7 @@ Download the package for your release from [Releases](https://github.com/Thedoug
 apk add --allow-untrusted luci-theme-forma-*.apk   # OpenWrt 25.12 and later
 ```
 
-A fresh install selects Forma. On an upgrade, or to switch back to it, choose **Forma** under **System > System > Language and Style**. It follows your system's light or dark appearance until you choose one at the bottom of the menu; the choice is kept in your browser. Removing the package switches LuCI back to Bootstrap.
+A fresh install selects Forma. On an upgrade, or to switch back to it, choose **Forma** under **System > System > Language and Style**. It follows your system's light or dark appearance until you choose one at the bottom of the menu; the choice is kept in your browser. Press Ctrl+K, or ⌘K on a Mac, to find any page by name. Removing the package switches LuCI back to Bootstrap.
 
 ## Build
 

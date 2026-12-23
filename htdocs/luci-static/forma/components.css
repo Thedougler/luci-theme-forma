@@ -82,6 +82,7 @@
 	}
 	.cbi-value-title { flex: 0 1 13rem; padding-block-start: .45rem; font-weight: 600; }
 	.cbi-value-field { flex: 1 1 16rem; min-width: 0; max-width: 100%; }
+	.cbi-value > .cbi-value-field { max-width: 48rem; }
 	.cbi-value-description { font-size: var(--forma-text-sm); margin-block-start: var(--forma-space-1); }
 	.cbi-value > :is(.cbi-section, .cbi-tblsection) { width: 100%; }
 	.cbi-value-field var { font-style: normal; color: var(--forma-color-accent); }
@@ -107,7 +108,8 @@
 		opacity: var(--disabled-opacity);
 		cursor: not-allowed;
 	}
-	.cbi-input-invalid, .cbi-value-error input { border-color: var(--forma-color-danger); color: var(--forma-color-danger); }
+	/* The bar at the side says it without colour; the reason is LuCI's tooltip, on focus and hover. */
+	.cbi-input-invalid, .cbi-value-error input { border-color: var(--forma-color-danger); color: var(--forma-color-danger); box-shadow: inset 4px 0 var(--forma-color-danger); }
 
 	input:is([type="checkbox"], [type="radio"]) {
 		appearance: none;
@@ -119,6 +121,9 @@
 		padding: 0;
 		vertical-align: -.2em;
 		cursor: pointer;
+	}
+	@media (width < 48rem), (pointer: coarse) {
+		input:is([type="checkbox"], [type="radio"]) { width: 1.5rem; height: 1.5rem; vertical-align: -.4em; }
 	}
 	input[type="radio"] { border-radius: 50%; }
 	input:is([type="checkbox"], [type="radio"])::before { content: ""; width: .7rem; height: .7rem; }
@@ -161,12 +166,12 @@
 		--_forma-btn: var(--forma-color-danger);
 	}
 	/* The one thing a page or a dialog is for: the text colour turned inside out. */
-	:is(.btn, .cbi-button):is(.primary, .important, .cbi-page-actions .cbi-button-apply, .cbi-page-actions .cbi-button-save:first-child) {
+	:is(.btn, .cbi-button):is(.primary, .important), .cbi-page-actions .cbi-button-apply, .cbi-page-actions .cbi-button-save:first-child {
 		--_forma-btn: var(--forma-color-surface-panel);
 		background: var(--forma-color-text);
 		border-color: var(--forma-color-text);
 	}
-	:is(.btn, .cbi-button):is(.primary, .important, .cbi-page-actions .cbi-button-apply):hover:not([disabled]) {
+	:is(.btn, .cbi-button):is(.primary, .important):hover:not([disabled]), .cbi-page-actions :is(.cbi-button-apply, .cbi-button-save:first-child):hover:not([disabled]) {
 		background: color-mix(in srgb, var(--forma-color-text) 86%, var(--forma-color-surface-panel));
 	}
 	.cbi-button-negative.important, .btn.danger.important {
@@ -174,6 +179,7 @@
 		background: var(--forma-color-danger);
 		border-color: var(--forma-color-danger);
 	}
+	:is(.cbi-button-negative, .btn.danger).important:hover:not([disabled]) { background: color-mix(in srgb, var(--forma-color-danger) 86%, var(--forma-color-text)); }
 	.btn.small { font-size: var(--forma-text-sm); }
 	.close { float: right; }
 
@@ -189,6 +195,7 @@
 	.cbi-section-create, .cbi-optionals { display: flex; flex-wrap: wrap; align-items: center; gap: var(--forma-space-2); margin-block-start: var(--forma-space-3); }
 	:is(.cbi-section-create, .cbi-optionals) > * { min-width: 0; max-width: 100%; }
 	.control-group { display: inline-flex; flex-wrap: wrap; gap: var(--forma-space-1); max-width: 100%; }
+	input + .control-group { margin-block-start: var(--forma-space-1); }
 	.control-group > input { flex: 1 1 8rem; width: 8rem; min-width: 0; }
 
 	/* LuCI's dropdown: a list in the page, which it moves and opens by setting attributes. */
@@ -230,7 +237,7 @@
 		z-index: 1100;
 		min-width: 100%;
 		width: max-content;
-		max-width: min(30rem, 90vw);
+		max-width: min(30rem, 100vw - 4rem);
 		overflow-y: auto;
 		background: var(--forma-color-surface-panel);
 		border: 1px solid var(--forma-color-border-control);
@@ -328,9 +335,16 @@
 	th[data-sortable-row] { cursor: pointer; }
 	th[data-sort-direction="asc"]::after { content: " ▲"; }
 	th[data-sort-direction="desc"]::after { content: " ▼"; }
-	.td :is(input, select, textarea, .cbi-select, .cbi-dynlist, .cbi-dropdown:not(.btn, .cbi-button)):not([type="checkbox"], [type="radio"]) { width: 100%; min-width: 5rem; }
+	.td :is(input, select, textarea, .cbi-select, .cbi-dynlist, .cbi-dropdown:not(.btn, .cbi-button)):not([type="checkbox"], [type="radio"]) { width: 100%; min-width: 6.5rem; }
 	.td.cbi-section-actions { width: 1%; }
-	.td.cbi-section-actions > * { display: flex; justify-content: flex-end; gap: var(--forma-space-1); }
+	/* LuCI measures this group and writes its width into every cell of the column, again on each resize. So it is only as wide
+	   as its buttons, however the table is laid out. */
+	.td.cbi-section-actions > * { display: flex; justify-content: flex-end; gap: var(--forma-space-1); width: max-content; margin-inline-start: auto; }
+	/* A narrow screen has no room for the buttons side by side. */
+	@media (width < 80rem) {
+		.th.cbi-section-actions { display: none; }
+		.td.cbi-section-actions > * { flex-wrap: wrap; max-width: 10rem; }
+	}
 	:is(.table, .th, .td)[width="33%"] { width: 33%; }
 	:is(.table, .th, .td)[width="100%"] { width: 100%; }
 
@@ -347,12 +361,11 @@
 	.ifacebox { display: inline-flex; flex-direction: column; min-width: 6.5rem; text-align: center; border: 1px solid var(--forma-color-border); border-radius: var(--forma-radius-panel); overflow: hidden; }
 	.ifacebox-head { padding: var(--forma-space-1) var(--forma-space-2); background-color: var(--forma-color-surface-recess); font-weight: 600; }
 	.ifacebox-body { padding: var(--forma-space-2); }
-	.ifacebox-head.active { box-shadow: inset 0 3px var(--forma-color-success); }
 	.zonebadge, .ifacebadge { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--forma-space-1); max-width: 100%; padding: .1rem .4rem; border-radius: var(--forma-radius-control); overflow-wrap: normal; }
 	.ifacebadge { border: 1px solid var(--forma-color-border); background: var(--forma-color-surface-panel); }
 	:is(.zonebadge, .ifacebox-head)[style] { background-image: linear-gradient(color-mix(in srgb, var(--forma-color-surface-panel) 72%, transparent) 0 100%); }
 	.zonebadge-empty { border: 1px dashed var(--forma-color-border-control); color: var(--forma-color-text-muted); }
-	.zone-forwards { display: flex; align-items: center; gap: var(--forma-space-2); }
+	.zone-forwards { display: flex; flex-wrap: wrap; align-items: center; gap: var(--forma-space-2); }
 	.zone-forwards :is(.zone-src, .zone-dest) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--forma-space-1); }
 	.ifacebadge img, .ifacebox img { width: 1.5rem; height: 1.5rem; }
 	.network-status-table { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: var(--forma-space-3); }
@@ -362,6 +375,21 @@
 	.cbi-progressbar { position: relative; height: .5rem; margin-block: 1.6em .3em; min-width: 8rem; background: var(--forma-color-surface-recess); border-radius: 1rem; }
 	.cbi-progressbar > div { height: 100%; width: 0; background: var(--forma-color-text-muted); border-radius: inherit; }
 	.cbi-progressbar::before { content: attr(title); position: absolute; inset-block-end: 100%; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: var(--forma-text-sm); white-space: nowrap; }
+
+	/* A state is an LED beside its word: lit for up, half for a warning, a ring for down. The shape says it without colour. */
+	.label:is(.success, .warning, .danger)::before, .ifacebox-head:is(.center, .active)::before {
+		content: "";
+		display: inline-block;
+		width: .6em;
+		height: .6em;
+		margin-inline-end: .45em;
+		border: 2px solid;
+		border-radius: 50%;
+	}
+	.label.success::before, .ifacebox-head.active::before { background: currentColor; }
+	.label.warning::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+	.ifacebox-head.center::before { color: var(--forma-color-text-muted); }
+	.ifacebox-head.active::before { color: var(--forma-color-success); }
 
 	/* Messages: the colour is a bar at the side, so the text keeps its contrast. */
 	.alert-message, .cbi-section-error {
@@ -391,11 +419,13 @@
 	}
 	.label.warning { border-color: var(--forma-color-warning); color: var(--forma-color-warning); }
 	.label.success { border-color: var(--forma-color-success); color: var(--forma-color-success); }
+	.label.danger { border-color: var(--forma-color-danger); color: var(--forma-color-danger); }
 	.label:is(.important, .notice) { border-color: var(--forma-color-accent); color: var(--forma-color-accent); }
 
 	.cbi-tooltip-container { cursor: help; }
 	.cbi-tooltip { position: absolute; z-index: 1000; left: -10000px; max-width: 90vw; padding: var(--forma-space-1) var(--forma-space-2); white-space: pre-wrap; opacity: 0; background: var(--forma-color-surface-panel); color: var(--forma-color-text); border: 1px solid var(--forma-color-border-control); border-radius: var(--forma-radius-control); }
 	.cbi-tooltip-container:is(:hover, :focus-within) .cbi-tooltip:not(:empty) { left: auto; opacity: 1; }
+	.cbi-tooltip.error { border-color: var(--forma-color-danger); }
 	.cbi-title-ref { color: var(--forma-color-accent); }
 
 	#modal_overlay { position: fixed; inset: 0; z-index: 900; overflow: auto; padding: var(--forma-space-3); background: rgb(0 0 0 / .6); visibility: hidden; opacity: 0; }
@@ -454,6 +484,20 @@
 	/* LuCI hides by this class whatever else an element is, so it has to outweigh every rule above. */
 	.hidden.hidden.hidden.hidden { display: none; }
 
+	/* A table of fields has no room for its columns even on a tablet, so its rows become blocks of labelled fields. */
+	@media (width < 80rem) {
+		.cbi-section-table:has(.td :is(select, textarea, .cbi-dynlist, input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="button"]))) {
+			&, > :is(tbody, thead), .td { display: block; }
+			.tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: var(--forma-space-2) var(--forma-space-4); padding-block: var(--forma-space-3); }
+			.tr + .tr { border-block-start: 1px solid var(--forma-color-border); }
+			.tr:is(.table-titles, .cbi-section-table-titles, .cbi-section-table-descr) { display: none; }
+			.td { padding: 0; border: 0; min-width: 0; }
+			.td[data-title]::before { content: attr(data-title); display: block; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); }
+			.td.cbi-section-actions { display: contents; }
+			.td.cbi-section-actions > * { grid-column: 1 / -1; justify-content: flex-start; width: fit-content; max-width: 100%; margin: 0; }
+		}
+	}
+
 	@media (width < 48rem) {
 		/* iOS zooms into any field with text smaller than this. */
 		input, select, textarea { font-size: 1rem; }
@@ -471,16 +515,21 @@
 		.tr:first-child { border-block-start: 0; }
 		.tr:is(.table-titles, .cbi-section-table-titles, .cbi-section-table-descr) { display: none; }
 		.table :is(.th, .td, th, td) { display: block; width: auto; padding: 0; border: 0; min-width: 0; }
-		:is(.tr[data-title], .td[data-title])::before { content: attr(data-title); display: block; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); }
+		/* LuCI also writes a named row's title as its first cell. */
+		.td.cbi-section-table-titles { grid-column: 1 / -1; font-weight: 600; }
+		:is(.tr[data-title]:not(:has(> .cbi-section-table-titles)), .td[data-title])::before { content: attr(data-title); display: block; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); }
 		.cbi-progressbar::before { font-size: var(--forma-text-xs); }
-		.td.cbi-section-actions { grid-column: 1 / -1; }
-		.td.cbi-section-actions > * { flex-wrap: wrap; justify-content: flex-start; }
+		/* Not a box of its own: LuCI wrote its desktop width into the element, which stays when the window narrows. */
+		.td.cbi-section-actions { display: contents; }
+		.td.cbi-section-actions > * { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start; width: fit-content; max-width: 100%; margin: 0; }
 		.modal { padding: var(--forma-space-4); margin-block: var(--forma-space-3); }
+		.modal.spinning { padding-inline-start: 2.75rem; }
+		.cbi-dropdown[open] > ul.dropdown > li { white-space: normal; overflow-wrap: anywhere; }
 	}
 
 	@keyframes forma-spin { to { transform: rotate(1turn); } }
 
 	@media (prefers-reduced-motion: reduce) {
-		.spinning::before { animation-duration: 4s; }
+		.spinning::before { animation: none; border-inline-end-color: currentColor; border-style: dotted; }
 	}
 }

@@ -8,6 +8,9 @@
 		min-height: 100vh;
 	}
 
+	/* The bar stays on top, so what gets focus must stop below it. */
+	html:has(.forma-shell) { scroll-padding-block: 4rem 1rem; }
+
 	/* What an app sets on every element or on <body> would reach the shell by inheritance. Its rules can't match the shell's
 	   own parts: forma-sheets.js sees to that. */
 	:where([data-forma-chrome]) {
@@ -24,7 +27,7 @@
 	.forma-icon { flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 	.forma-sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 	.forma-skip { position: fixed; z-index: 1200; inset: var(--forma-space-2) auto auto var(--forma-space-2); padding: var(--forma-space-2) var(--forma-space-4); background: var(--forma-color-surface-panel); border: 1px solid var(--forma-color-border-control); }
-	.forma-skip:not(:focus) { inset-block-start: -10rem; }
+	.forma-skip:not(:focus) { clip-path: inset(50%); }
 
 	#forma-rail {
 		grid-area: rail;
@@ -58,6 +61,13 @@
 	.forma-pages a { display: block; padding: .3rem var(--forma-space-3) .3rem 2.75rem; font-size: var(--forma-text-sm); }
 	.forma-pages [aria-current] { color: var(--forma-color-accent); font-weight: 600; box-shadow: inset 2px 0 var(--forma-color-accent); }
 	.forma-pages small { color: var(--forma-color-text-muted); font-weight: 400; }
+	.forma-rail-search { display: flex; align-items: center; gap: var(--forma-space-3); margin: auto var(--forma-space-3) var(--forma-space-3); padding: .45rem var(--forma-space-3); border: 1px solid var(--forma-color-border-control); border-radius: var(--forma-radius-control); background: none; font-size: var(--forma-text-sm); cursor: pointer; }
+	.forma-rail-search:hover { background: var(--forma-color-surface-recess); }
+	.forma-rail-search > .forma-icon { width: 1rem; height: 1rem; }
+	.forma-rail-search > kbd { margin-inline-start: auto; color: var(--forma-color-text-muted); font: inherit; }
+	.forma-search[hidden] { display: none; }
+	/* Search holds the space above it, when there is one. */
+	.forma-rail-search:not([hidden]) + #forma-appearance { margin-block-start: 0; }
 	#forma-appearance { display: flex; margin: auto var(--forma-space-3) var(--forma-space-2); padding: 2px; border: 1px solid var(--forma-color-border-control); border-radius: var(--forma-radius-control); }
 	#forma-appearance label { flex: 1; position: relative; }
 	#forma-appearance span { display: block; padding: .25rem; border-radius: var(--forma-radius-control); text-align: center; font-size: var(--forma-text-sm); }
@@ -74,7 +84,7 @@
 	[data-indicator][data-clickable] { cursor: pointer; }
 
 	#maincontent { grid-area: main; display: flex; flex-direction: column; min-width: 0; padding: 0 var(--forma-space-5) var(--forma-space-4); outline: none; }
-	.forma-content { flex: 1; width: 100%; max-width: 80rem; min-width: 0; }
+	.forma-content { flex: 1; width: 100%; min-width: 0; }
 	#maincontent > footer { display: flex; flex-wrap: wrap; gap: var(--forma-space-4); padding-block-start: var(--forma-space-6); font-size: var(--forma-text-sm); }
 	#maincontent > footer :is(a, span) { color: var(--forma-color-text-muted); }
 
@@ -97,19 +107,32 @@
 	.forma-login .btn { margin-block-start: var(--forma-space-3); }
 	.forma-login :is(input, .btn) { width: 100%; min-height: 2.75rem; font-size: 1rem; }
 
+	#forma-palette { width: min(36rem, calc(100vw - 2 * var(--forma-space-4))); max-width: none; margin: 12vh auto auto; padding: 0; border: 1px solid var(--forma-color-border-control); border-radius: var(--forma-radius-panel); background: var(--forma-color-surface-panel); overflow: hidden; }
+	#forma-palette::backdrop { background: rgb(0 0 0 / .6); }
+	#forma-palette input { width: 100%; height: 3rem; padding-inline: var(--forma-space-4); border: 0; border-block-end: 1px solid var(--forma-color-border); border-radius: 0; background: none; color: inherit; font: inherit; font-size: 1rem; outline-offset: -2px; }
+	#forma-palette [role="listbox"] { max-height: min(60vh, 26rem); overflow-y: auto; padding: var(--forma-space-2); }
+	#forma-palette [role="option"] { display: flex; justify-content: space-between; gap: var(--forma-space-4); padding: .6rem var(--forma-space-3); border-radius: var(--forma-radius-control); color: inherit; text-decoration: none; }
+	#forma-palette [role="option"] small { color: var(--forma-color-text-muted); font-size: var(--forma-text-sm); text-align: end; }
+	#forma-palette [aria-selected="true"] { background: var(--forma-color-surface-recess); box-shadow: inset 2px 0 var(--forma-color-accent); }
+	#forma-palette p { margin: 0; padding: var(--forma-space-4); color: var(--forma-color-text-muted); }
+	#forma-palette p:empty { display: none; }
+
 	#forma-scrim { display: none; }
 
 	@media (width < 64rem) {
 		.forma-shell { grid-template: auto 1fr / minmax(0, 1fr); grid-template-areas: "bar" "main"; }
 
 		.forma-bar { padding-inline: var(--forma-space-1) var(--forma-space-4); min-height: 3.25rem; background: var(--forma-color-surface-panel); border-block-end: 1px solid var(--forma-color-border); }
-		.forma-bar > .forma-button { display: inline-grid; }
+		.forma-bar > .forma-button:not([hidden]) { display: inline-grid; }
 		.forma-bar > .forma-name { display: block; color: inherit; font-size: var(--forma-text-lg); text-decoration: none; }
 
 		#forma-rail { position: fixed; z-index: 1000; inset: 0 auto 0 0; width: min(20rem, 85vw); height: auto; visibility: hidden; transform: translateX(-100%); }
 		.forma-drawer-open #forma-rail { visibility: visible; transform: none; transition: transform var(--forma-duration) ease-out; }
 		.forma-drawer-open #forma-scrim { display: block; position: fixed; z-index: 900; inset: 0; background: rgb(0 0 0 / .6); }
 		.forma-drawer-open { overflow: hidden; }
+		.forma-rail-search { min-height: var(--forma-control-height); }
+		.forma-rail-search > kbd { display: none; }
+		#forma-appearance span { padding-block: .6rem; }
 		.forma-pages a { padding-block: .6rem; font-size: var(--forma-text-md); }
 
 		#maincontent { padding: var(--forma-space-4); }

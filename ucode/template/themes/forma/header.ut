@@ -127,6 +127,10 @@
 			</button>
 			<a class="forma-name" href="{{ dispatcher.build_url() }}">{{ hostname }}</a>
 			<div id="indicators"></div>
+			{# Search is hidden until forma-chrome.js knows that LuCI has none of its own. #}
+			<button type="button" class="forma-button forma-search" hidden aria-label="{{ _('Search') }}">
+				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-search"/></svg>
+			</button>
 		</header>
 
 		<nav id="forma-rail" data-forma-chrome aria-label="{{ _('Menu') }}">
@@ -135,6 +139,11 @@
 				<span class="forma-model">{{ entityencode(striptags(boardinfo.model ?? ''), true) }}</span>
 			</a>
 			<ul id="topmenu"></ul>
+			<button type="button" class="forma-rail-search forma-search" hidden aria-keyshortcuts="Control+K Meta+K">
+				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-search"/></svg>
+				<span>{{ _('Search') }}</span>
+				<kbd aria-hidden="true"></kbd>
+			</button>
 			<fieldset id="forma-appearance">
 				<legend class="forma-sr">{{ _('Design') }}</legend>
 				{% for (let choice in [ [ 'light', _('Light') ], [ 'dark', _('Dark') ], [ 'auto', _('Auto') ] ]): %}
