@@ -9,15 +9,44 @@
 let tree = null;
 let destinations = [];
 
-const icon = (id) => {
-	const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-	const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+const SVG = 'http://www.w3.org/2000/svg';
 
-	/* Another package's map can name an icon the sprite lacks. */
-	use.setAttribute('href', `#forma-icon-${document.getElementById(`forma-icon-${id}`) ? id : 'services'}`);
+/* Icon files that failed to load, so that later renders of the rail don't ask for them again. */
+const broken = new Set();
+
+/* A destination's icon: a name from the sprite, or the path of an SVG file that another package installs (ADR 0012).
+ * Whatever can't be drawn is the Services icon. */
+const icon = (id) => {
+	const svg = document.createElementNS(SVG, 'svg');
+	const draw = (tag, attributes) => {
+		const shape = document.createElementNS(SVG, tag);
+
+		Object.entries(attributes).forEach(([ name, value ]) => shape.setAttribute(name, value));
+		svg.replaceChildren(shape);
+	};
+	const symbol = (name) => draw('use', { href: `#forma-icon-${name}` });
+
 	svg.setAttribute('class', 'forma-icon');
 	svg.setAttribute('aria-hidden', 'true');
-	svg.append(use);
+
+	if (typeof id === 'string' && /^(\/[\w.-]+)+\.svg$/.test(id) && !broken.has(id)) {
+		const file = new Image();
+
+		/* The file is only a mask over a square in the text colour, so its markup never enters the page. A mask that
+		 * fails to load hides the square and raises no event; an image does.
+		 * Context7: /mdn/content, "mask-image" */
+		file.addEventListener('error', () => {
+			broken.add(id);
+			svg.style.maskImage = '';
+			symbol('services');
+		});
+		file.src = id;
+		svg.style.maskImage = `url("${id}")`;
+		draw('rect', { width: '100%', height: '100%', fill: 'currentColor' });
+	}
+	else {
+		symbol((typeof id === 'string' && document.getElementById(`forma-icon-${id}`)) ? id : 'services');
+	}
 
 	return svg;
 };

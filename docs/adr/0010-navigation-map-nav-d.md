@@ -1,5 +1,7 @@
 # Navigation map: six destinations from drop-in JSON
 
+Amended by [ADR 0012](0012-a-package-brings-its-own-icons.md): a package can bring its own icons.
+
 The **destinations** on the icon rail are Overview, Network, Wireless, Security, Services and System. VPN is a group inside Network.
 
 Pages are assigned by drop-in JSON files in `/usr/share/forma/nav.d/`. Forma provides `10-luci.json`. A rule is an exact LuCI path, and child pages inherit the destination of their longest matching prefix. Services is the catch-all for any path the map does not know, which keeps every page and app in the menu. `ui.menu`'s ACL filtering still hides what the user may not see.
