@@ -33,11 +33,12 @@ function renderRail() {
 	document.getElementById('topmenu').replaceChildren(...destinations.map((destination) => {
 		const pages = destination.groups.flatMap((group) => group.pages);
 		const active = pages.some((page) => nav.holds(page, here));
+		const single = pages.length === 1;
 
 		return E('li', { 'class': 'forma-destination', 'data-destination': destination.id }, [
-			/* The page itself is what is current; the destination only contains it. */
-			link(pages[0].path, [ icon(destination.icon), E('span', [ _(destination.title) ]) ], active ? 'true' : null),
-			E('div', { 'class': 'forma-pages', 'hidden': active ? null : '' }, destination.groups.map((group) => E('section', [
+			/* The page itself is what is current. A destination with one page stands for it; any other only contains it. */
+			link(pages[0].path, [ icon(destination.icon), E('span', [ _(destination.title) ]) ], active ? (single ? 'page' : 'true') : null),
+			single ? '' : E('div', { 'class': 'forma-pages', 'hidden': active ? null : '' }, destination.groups.map((group) => E('section', [
 				(group.pages.length > 1 && destination.groups.length > 1) ? E('h2', [ group.title ? _(group.title) : _('Other') ]) : '',
 				E('ul', group.pages.map((page) => E('li', [
 					link(page.path, [ _(page.title), page.category ? E('small', [ ` ${_(page.category)}` ]) : '' ], nav.holds(page, here) ? 'page' : null)

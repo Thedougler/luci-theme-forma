@@ -59,7 +59,7 @@
 	.forma-pages { padding-block: 0 var(--forma-space-3); }
 	.forma-pages h2 { margin: var(--forma-space-2) 0 0; padding-inline-start: 2.75rem; font-size: var(--forma-text-xs); font-weight: 400; color: var(--forma-color-text-muted); }
 	.forma-pages a { display: block; padding: .3rem var(--forma-space-3) .3rem 2.75rem; font-size: var(--forma-text-sm); }
-	.forma-pages [aria-current] { color: var(--forma-color-accent); font-weight: 600; box-shadow: inset 2px 0 var(--forma-color-accent); }
+	.forma-destination [aria-current="page"] { color: var(--forma-color-accent); font-weight: 600; box-shadow: inset 2px 0 var(--forma-color-accent); }
 	.forma-pages small { color: var(--forma-color-text-muted); font-weight: 400; }
 	.forma-rail-search { display: flex; align-items: center; gap: var(--forma-space-3); margin: auto var(--forma-space-3) var(--forma-space-3); padding: .45rem var(--forma-space-3); border: 1px solid var(--forma-color-border-control); border-radius: var(--forma-radius-control); background: none; font-size: var(--forma-text-sm); cursor: pointer; }
 	.forma-rail-search:hover { background: var(--forma-color-surface-recess); }
