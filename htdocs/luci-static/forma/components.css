@@ -304,7 +304,7 @@
 		content: attr(data-errors);
 		margin-inline-start: .4em;
 		padding-inline: .4em;
-		border-radius: 1em;
+		border-radius: 1rem;
 		background: var(--forma-color-danger);
 		color: var(--forma-color-on-danger);
 	}
@@ -352,9 +352,22 @@
 	:is(.td, .cbi-value):is([data-name$="mac"], [data-name$="macaddr"], [data-name^="ip"], [data-name$="addr"], [data-name="netmask"], [data-name="broadcast"], [data-name="gateway"],
 		[data-name="target"], [data-name="source"], [data-name="dns"], [data-name="duid"], [data-name="hostid"], [data-name="ifname"], [data-name="device"])
 		:is(input, .cbi-dynlist > .item, .cbi-dropdown),
-	.td:is([data-name$="mac"], [data-name$="macaddr"], [data-name^="ip"], [data-name$="addr"], [data-name="netmask"], [data-name="broadcast"], [data-name="gateway"]) {
+	.td:is([data-name$="mac"], [data-name$="macaddr"], [data-name^="ip"], [data-name$="addr"], [data-name="netmask"], [data-name="broadcast"], [data-name="gateway"], [data-name="ifname"], [data-name="device"]) {
 		font-family: var(--forma-font-mono);
 	}
+	/* Interface names stand in badges and boxes. LuCI also uses those for signals, link states, tooltips, firewall rules
+	   and lists of labelled values, which are text. A box's title is a name when it is alone in the head (a port) or when
+	   the body names its network (Interfaces). The mono face has one weight, so no browser may fake a bold one. */
+	.ifacebadge:not([data-signal], [data-ssid], [data-tooltip], .port-status-link, .large, .cbi-tooltip, .nft-rules *, :has(> span > .nowrap)),
+	.ifacebadge[data-ssid] small,
+	.ifacebox-head:is(:not(:has(*)), :has(+ [data-network])),
+	.ifacebox-body[data-network] small {
+		font-family: var(--forma-font-mono);
+		font-synthesis: none;
+	}
+	:is(.ifacebadge, .ifacebox-body) em, .ifacebadge .cbi-tooltip, .td[data-title]::before,
+	/* The name that someone gave a port or an interface, which LuCI writes from its next version on. */
+	.ifacebox .ifacebox-descr { font-family: var(--forma-font-sans); }
 
 	/* Interfaces, networks and zones. A zone's colour arrives as an inline background: the panel is laid over it as an
 	   image, which leaves a tint the text reads on in light and dark. */
