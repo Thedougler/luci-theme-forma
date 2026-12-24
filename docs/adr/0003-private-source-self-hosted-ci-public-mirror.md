@@ -15,7 +15,7 @@ Distribution follows Argon's model: unsigned `.apk` packages on the mirror's Git
 ## Repo layout and export (Nick, 2026-12-21)
 
 - **Repos**: this repo is renamed `Thedougler/luci-theme-forma-src` and made private. A new public `Thedougler/luci-theme-forma` is the mirror, so users get the canonical package-name URL, as with Argon. ARC's `githubConfigUrl` changes once, and nido's links to issues #2 to #4 move.
-- **Export**: `git filter-repo` filters the history, under #2049's gitleaks and Rego policy. It syncs on tags and on each push to `main`. The allowlist:
+- **Export**: `git filter-repo` filters the history, under #2049's gitleaks and Rego policy. It syncs on tags and on each push to `main` that changes the package. Text such as `README.md` goes out with the next of them. The allowlist:
   - the package: `Makefile`, `htdocs/`, `ucode/`, `root/`;
   - `LICENSE` and `README.md`;
   - the docs: `docs/foundation.md`, `docs/adr/`, `docs/design/`, `docs/research/`, `GLOSSARY.md`.
