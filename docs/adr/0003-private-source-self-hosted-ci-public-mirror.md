@@ -20,7 +20,7 @@ Distribution follows Argon's model: unsigned `.apk` packages on the mirror's Git
   - `LICENSE` and `README.md`;
   - the docs: `docs/foundation.md`, `docs/adr/`, `docs/design/`, `docs/research/`, `GLOSSARY.md`.
 
-  CI, tests, `ci/` and `AGENTS.md` are private.
+  CI, tests, `scripts/` and `AGENTS.md` are private.
 - **Issues** live on the mirror. Outside patches are applied privately with `git am` and come back out with the next sync.
 
 ## Consequences

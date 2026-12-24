@@ -15,7 +15,7 @@ OpenWrt changed its policy on 2026-12-08 to support only one stable series at a 
 
 ## Consequences
 
-- CI reads the twin's LuCI pin from homelab-ops directly instead of a copied `ci/twin.env`.
+- CI reads the twin's LuCI pin from homelab-ops directly instead of a copied `scripts/twin.env`.
 - Upstream Footstrap still supports 24.10.3+. Code vendored from it may have 24.10 paths that Forma doesn't test.
 
 Sources: [OpenWrt's change of security policy](https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html), 2026-12-08, read 2026-12-21. [notes](../research/2026-12-21-footstrap-upstream-and-openwrt-support.md).

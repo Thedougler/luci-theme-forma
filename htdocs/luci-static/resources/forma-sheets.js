@@ -1,4 +1,4 @@
-/* Vendored from luci-theme-footstrap v0.14.23 by ci/vendor-engine: do not edit. Copyright 2026 the footstrap theme
+/* Vendored from luci-theme-footstrap v0.14.23 by scripts/vendor-engine: do not edit. Copyright 2026 the footstrap theme
  * authors, Apache License 2.0. Changed: renamed for Forma, and its styles and layers named. */
 'use strict';
 'require baseclass';

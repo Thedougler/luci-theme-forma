@@ -4,7 +4,7 @@
  */
 @layer forma.reset, forma.tokens, forma.base, forma.components, forma.shell;
 
-/* Made by ci/fonts. The browser loads a file only when a page has a character in its range (ADR 0009). */
+/* Made by scripts/fonts. The browser loads a file only when a page has a character in its range (ADR 0009). */
 @font-face {
 	font-family: "Atkinson Hyperlegible Next";
 	font-weight: 400 600;
