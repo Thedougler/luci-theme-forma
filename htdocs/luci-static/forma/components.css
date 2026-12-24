@@ -436,7 +436,7 @@
 	.modal.alert-message { border-inline-start: 4px solid var(--_forma-state); }
 	.modal > :is(pre, textarea) { width: 100%; max-height: 60vh; overflow: auto; }
 
-	/* Pending changes: what each colour means is spelled out in LuCI's own legend. */
+	/* Staged changes: what each colour means is spelled out in LuCI's own legend. */
 	.uci-change-list { white-space: pre-wrap; }
 	.uci-dialog :is(ins, del, var) { display: block; font: var(--forma-text-sm) / 1.5 var(--forma-font-mono); text-decoration: none; overflow-wrap: anywhere; }
 	.uci-dialog div > :is(ins, del, var) { margin-block-end: 2px; padding: .15rem .5rem; background: var(--forma-color-surface-recess); border-inline-start: 3px solid var(--forma-color-border-control); }

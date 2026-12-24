@@ -93,8 +93,8 @@
 	<body class="lang_{{ dispatcher.lang }}{{ blank_page ? '' : ' forma-shell' }}" data-page="{{ page }}">
 		{% if (!blank_page): %}
 		{#
-			The engine swaps pages inside this document, so it has to know what an app leaves on <body>: such a page ends
-			with a full load. First, before any script can add something. From luci-theme-footstrap's header.ut.
+			A soft navigation keeps this document, so the engine has to know what an app leaves on <body>: such a page ends
+			with a full page load. First, before any script can add something. From luci-theme-footstrap's header.ut.
 		#}
 		<script>
 			(() => {
@@ -161,7 +161,7 @@
 
 		<main id="maincontent" tabindex="-1">
 			<h1 class="forma-sr" id="forma-title" data-forma-chrome>{{ entityencode(striptags(dispatched?.title ? _(dispatched.title) : boardinfo.hostname ?? 'OpenWrt'), true) }}</h1>
-			{# A swap fires no load event: the engine writes the new page's title here for screen readers. #}
+			{# A soft navigation fires no load event: the engine writes the new page's title here for screen readers. #}
 			<div class="forma-sr" id="forma-nav-status" data-forma-chrome role="status"></div>
 			<div class="forma-content" data-page="{{ page }}">
 			{% if (getuid() == 0 && getspnam('root')?.pwdp === ''): %}

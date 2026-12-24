@@ -5,7 +5,7 @@ Nick wants an open-source experience that leans UniFi rather than OpenWrt. It is
 **Forma** (`luci-theme-forma`) is a theme. It owns:
 
 - navigation and look;
-- an SPA shell with a slim rail;
+- an SPA shell with a navigation rail;
 - a curated **navigation map** that regroups LuCI's menu into UniFi-style **destinations**;
 - UniFi-grade styling of every LuCI page.
 
@@ -21,7 +21,7 @@ Forma must work without nido on stock OpenWrt. The menu leads to all LuCI pages 
 ## Consequences
 
 - Quality attributes, ranked: interaction, compatibility, maintainability, accessibility (WCAG 2.2 AA), performance, distinctiveness.
-- Forma's own parts are the shell and the navigation map, along with the login page and the appearance switch. The shell is the header, rail, phone drawer and footer. A ⌘K palette opens pages and does no more.
+- Forma's own parts are the shell and the navigation map, along with the login page and the appearance switch. The shell is the header, rail, navigation drawer and footer. A ⌘K palette opens pages and does no more.
 - Config apps, new pages and new workflows are not Forma's job. Neither are per-app CSS hacks, a framework or bundler, or hiding LuCI's descriptions of its forms and options. It has no translation catalogue beyond the strings its own parts add.
 - nido's `docs/direction.md` ("either useful without the other") predates this split. nido updates it when its shell work is planned.
 - Decided by Nick, 2026-12-21. Sources: [digest of issues #2 to #4](../research/2026-12-21-issues-2-4-digest.md).

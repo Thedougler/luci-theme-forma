@@ -13,7 +13,7 @@ Storage access is wrapped in try/catch. Nick decided this on 2026-12-21.
 ## Considered Options
 
 - **Keep FormaLight and FormaDark as UCI router defaults, with the switch overriding them per browser.** This was the research recommendation. Nick chose one entry instead. There is no release yet, so dropping the variants costs only test-router state.
-- **A switch that writes UCI.** Rejected because it changes the setting for every admin and shows up as a pending change. It also needs the `luci-mod-system-config` ACL.
+- **A switch that writes UCI.** Rejected because it changes the setting for every admin and shows up as a staged change. It also needs the `luci-mod-system-config` ACL.
 
 ## Consequences
 

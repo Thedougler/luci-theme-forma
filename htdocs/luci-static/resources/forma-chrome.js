@@ -3,7 +3,7 @@
 'require ui';
 'require forma-nav as nav';
 
-/* Draws the shell: the rail, which becomes the phone drawer below 1024 px, and the tabs of the current page. LuCI's menu
+/* Draws the shell: the rail, which becomes the navigation drawer below 1024 px, and the tabs of the current page. LuCI's menu
  * tree decides what exists; the navigation map decides where it goes. */
 
 let tree = null;
@@ -107,7 +107,7 @@ function renderTabs() {
 	});
 }
 
-/* The phone drawer: the rail over the page. While it is open, the page behind it is inert. */
+/* The navigation drawer: the rail over the page. While it is open, the page behind it is inert. */
 function setDrawer(open) {
 	const button = document.getElementById('forma-menu');
 
@@ -134,7 +134,7 @@ function wireDrawer() {
 		if (ev.key === 'Escape' && isOpen())
 			setDrawer(false);
 	});
-	/* Rotating a tablet can bring the rail back while the phone drawer is open. */
+	/* Rotating a tablet can bring the rail back while the navigation drawer is open. */
 	window.matchMedia('(width >= 64rem)').addEventListener('change', (query) => query.matches && isOpen() && setDrawer(false));
 }
 

@@ -1,6 +1,6 @@
 # SPA shell that re-instantiates LuCI views, with full page loads as the fallback
 
-Forma's shell persists across navigation. On a menu click, the engine uses the `ui.menu` tree to re-instantiate the target LuCI `view` inside the existing document. HTML is never fetched and swapped. Whenever it can't prove parity with a direct load, it falls back to a full page load. That covers legacy `template`/`call` pages, app CSS that would leak, stray `<body>` nodes, an expired session and a flushed menu cache.
+Forma's shell persists across navigation. A menu click is a soft navigation: the engine uses the `ui.menu` tree to re-instantiate the target LuCI `view` inside the existing document. HTML is never fetched and swapped. Whenever it can't prove parity with a direct load, it falls back to a full page load. That covers server-rendered pages (`template` and `call`), app CSS that would leak, stray `<body>` nodes, an expired session and a flushed menu cache.
 
 A direct load renders the identical shell, which makes the fallback look the same. Inside the shell, Forma keeps LuCI's contract:
 
@@ -19,8 +19,8 @@ A direct load renders the identical shell, which makes the fallback look the sam
 
 ## Consequences
 
-- Page CSS keys off `:where(#view)[data-page]`, never `body[data-page]`, because two pages share `body` during a navigation.
-- The ⌘K palette yields when openwrt/luci#9284 (a core palette) lands.
+- Page CSS keys off `:where(#view)[data-page]`, never `body[data-page]`, because two pages share `body` during a soft navigation.
+- The ⌘K palette yields when openwrt/luci#9284 (LuCI's own palette) lands.
 - Unproven until CI's persistence, parity, leak and fallback checks run on 25.12, snapshot and the twin.
 
 Sources: [D3](../research/2026-12-21-d3-shell-contract.md), [D3b](../research/2026-12-21-d3b-spa-shell.md).

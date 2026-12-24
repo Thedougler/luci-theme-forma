@@ -22,7 +22,7 @@ These commands download the package from the latest [release](https://github.com
 - **To upgrade**, run the same commands again. The router keeps the theme it uses.
 - **To remove it**, run `apk del luci-theme-forma`. LuCI switches back to Bootstrap.
 
-A fresh install selects Forma. To switch back to it later, choose **Forma** under **System > System > Language and Style**. Forma follows your system's light or dark appearance until you choose one at the bottom of the rail, the column that lists the pages; the choice is kept in your browser. On a phone or tablet, the menu button in the header opens the rail as a drawer. Press Ctrl+K, or ⌘K on a Mac, to find any page by name.
+A fresh install selects Forma. To switch back to it later, choose **Forma** under **System > System > Language and Style**. Forma follows your system's light or dark appearance until you choose one at the bottom of the rail, the column that lists the pages; the choice is kept in your browser. On a phone or tablet, the menu button in the header opens the rail as a navigation drawer. Press Ctrl+K, or ⌘K on a Mac, to find any page by name.
 
 ## Build
 
@@ -39,7 +39,7 @@ make package/luci-theme-forma/compile
 |---|---|
 | `Makefile` | Package definition (luci.mk) |
 | `htdocs/luci-static/forma/` | Styles, fonts and images |
-| `htdocs/luci-static/resources/` | JavaScript of the shell, the navigation map and the ⌘K palette, and the vendored engine that swaps pages without a full page load |
+| `htdocs/luci-static/resources/` | JavaScript of the shell, the navigation map and the ⌘K palette, and the vendored engine for soft navigation, which changes pages without a full page load |
 | `root/usr/share/forma/nav.d/` | The navigation map: which destination on the rail holds each LuCI page |
 | `ucode/template/themes/forma/` | Templates of the shell and the login page |
 | `root/etc/uci-defaults/` | Registers the theme on install |

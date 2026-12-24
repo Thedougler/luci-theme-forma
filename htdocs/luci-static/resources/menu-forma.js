@@ -7,10 +7,10 @@
 'require forma-sheets as sheets';
 
 /* footer.ut loads this on every page of a session: it fetches LuCI's menu once, starts the shell and hands navigation to
- * the engine, which swaps pages in place and falls back to a full page load whenever it can't match one (ADR 0006). */
+ * the engine, which makes each a soft navigation and falls back to a full page load whenever it can't match one (ADR 0006). */
 
 /* What the pages under Status > Overview call as globals. LuCI's template admin_status/index.ut defines them, so they are
- * missing when Overview is reached by a swap. Copied from there: Copyright 2008-2022 Jo-Philipp Wich, Apache License 2.0. */
+ * missing when Overview is reached by a soft navigation. Copied from there: Copyright 2008-2022 Jo-Philipp Wich, Apache License 2.0. */
 const overviewHelpers = {
 	progressbar(query, value, max, byte) {
 		const bar = document.querySelector(query);

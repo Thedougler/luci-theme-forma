@@ -19,12 +19,12 @@ Forma is tested on disposable `openwrt/rootfs` routers (25.12, snapshot and the 
    - a token-pair contrast matrix.
 5. **Interactions**:
    - modal dialogs;
-   - pending changes;
+   - staged changes;
    - apply and rollback under a fake clock;
    - the appearance switch;
    - the ⌘K palette;
    - SPA persistence, parity, leak and fallback checks.
-6. **Cross-browser**: a WebKit and Firefox smoke run.
+6. **Cross-browser**: a WebKit and Firefox smoke test.
 
 Nick decided this on 2026-12-21.
 
