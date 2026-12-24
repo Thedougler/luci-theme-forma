@@ -1,6 +1,6 @@
 # Atkinson Hyperlegible Next and Mono, bundled
 
-Forma bundles Atkinson Hyperlegible Next for text and Atkinson Hyperlegible Mono for machine-owned values (MAC, IP, interface names, UCI paths, hex).
+Forma bundles Atkinson Hyperlegible Next for text and Atkinson Hyperlegible Mono for identifiers (MAC, IP, interface names, UCI paths, hex).
 
 Router admins read identifiers all day. In D5's rendered samples, only Atkinson separates I, l and 1 and slashes 0 without a font feature, in both the sans and the mono. That serves accessibility, and it makes the type Forma's identity rather than another Inter default.
 
@@ -15,7 +15,7 @@ The google/fonts builds (OFL, without a reserved font name) are committed as Lat
 
 ## Consequences
 
-- Under `luci-plugin-csp`'s strict preset (master only, off by default), web fonts are blocked. Text then falls back to Segoe UI, SF or Roboto. Identifiers use a system mono.
+- Under `luci-plugin-csp`'s strict preset (LuCI's `master` only, off by default), web fonts are blocked. Text then falls back to Segoe UI, SF or Roboto. Identifiers use a system mono.
 - The subsetting script is committed with its output and is not a package build step (ADR 0004).
 
 Sources: [D5](../research/2026-12-21-d5-typography.md).

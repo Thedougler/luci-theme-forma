@@ -7,7 +7,7 @@
  * A page is what LuCI's menu shows below a category, or a category with nothing below it. The tabs below a page go
  * where the page goes. */
 
-/* Where a page goes that no rule names. It exists even when every map file is missing, so no page is ever lost. */
+/* Where a page goes that no rule names. It exists even without any `nav.d` file, so no page is ever lost. */
 const CATCH_ALL = 'services';
 const LAST = 1000;
 

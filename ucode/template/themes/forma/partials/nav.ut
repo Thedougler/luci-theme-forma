@@ -5,7 +5,7 @@
 {%
 	const map = { destinations: {}, rules: {} };
 
-	/* A template that throws makes LuCI switch the theme without a word, so one bad file must only lose itself. */
+	/* LuCI silently falls back to another theme when a template throws, so a malformed file is skipped. */
 	try {
 		const fs = require('fs');
 

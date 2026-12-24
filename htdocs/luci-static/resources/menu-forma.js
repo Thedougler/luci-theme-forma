@@ -7,7 +7,7 @@
 'require forma-sheets as sheets';
 
 /* footer.ut loads this on every page of a session: it fetches LuCI's menu once, starts the shell and hands navigation to
- * the engine, which swaps pages in place and falls back to a normal load whenever it can't match one (ADR 0006). */
+ * the engine, which swaps pages in place and falls back to a full page load whenever it can't match one (ADR 0006). */
 
 /* What the pages under Status > Overview call as globals. LuCI's template admin_status/index.ut defines them, so they are
  * missing when Overview is reached by a swap. Copied from there: Copyright 2008-2022 Jo-Philipp Wich, Apache License 2.0. */
@@ -44,7 +44,7 @@ return baseclass.extend({
 	__init__() {
 		Object.entries(overviewHelpers).forEach(([ name, helper ]) => (window[name] ??= helper));
 
-		/* Before the menu arrives: a style sheet of an app's that reaches the shell is already painting. */
+		/* Before the menu arrives: an app's stylesheet that reaches the shell is already painting. */
 		sheets.watchViewSheets();
 
 		ui.menu.load().then((menu) => {

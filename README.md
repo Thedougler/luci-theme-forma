@@ -39,7 +39,7 @@ make package/luci-theme-forma/compile
 |---|---|
 | `Makefile` | Package definition (luci.mk) |
 | `htdocs/luci-static/forma/` | Styles, fonts and images |
-| `htdocs/luci-static/resources/` | JavaScript of the shell, the navigation map and the ⌘K palette, and the vendored engine that swaps pages without a full reload |
+| `htdocs/luci-static/resources/` | JavaScript of the shell, the navigation map and the ⌘K palette, and the vendored engine that swaps pages without a full page load |
 | `root/usr/share/forma/nav.d/` | The navigation map: which destination on the rail holds each LuCI page |
 | `ucode/template/themes/forma/` | Templates of the shell and the login page |
 | `root/etc/uci-defaults/` | Registers the theme on install |

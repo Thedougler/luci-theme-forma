@@ -1,6 +1,6 @@
 /*
- * Styles for the markup LuCI and its apps emit: elements, then LuCI's own classes. Which classes exist, and the working
- * parts (dropdowns, tabs, dynamic lists), follow luci-theme-bootstrap's cascade.css (Apache-2.0), the contract every
+ * Styles for the markup LuCI and its apps emit: elements, then LuCI's own classes. Which classes exist, and the
+ * widgets (dropdowns, tabs, dynamic lists), follow luci-theme-bootstrap's cascade.css (Apache-2.0), the contract every
  * page is written against. App styles are unlayered, so they win over these.
  */
 @layer forma.reset {
@@ -73,7 +73,7 @@
 	.cbi-title { display: flex; justify-content: space-between; align-items: baseline; gap: var(--forma-space-3); }
 	.cbi-title > :is(h2, h3) { flex: 1; }
 
-	/* A setting: its label beside the field, above it when there is no room. */
+	/* An option: its label beside the field, above it when there is no room. */
 	.cbi-value {
 		display: flex;
 		flex-wrap: wrap;
@@ -108,7 +108,7 @@
 		opacity: var(--disabled-opacity);
 		cursor: not-allowed;
 	}
-	/* The bar at the side says it without colour; the reason is LuCI's tooltip, on focus and hover. */
+	/* The thick edge at the side says it without colour; the reason is LuCI's tooltip, on focus and hover. */
 	.cbi-input-invalid, .cbi-value-error input { border-color: var(--forma-color-danger); color: var(--forma-color-danger); box-shadow: inset 4px 0 var(--forma-color-danger); }
 
 	input:is([type="checkbox"], [type="radio"]) {
@@ -165,7 +165,7 @@
 	:is(.cbi-button-negative, .cbi-button-remove, .cbi-button-reset, .btn.danger), .cbi-section-remove .cbi-button {
 		--_forma-btn: var(--forma-color-danger);
 	}
-	/* The one thing a page or a dialog is for: the text colour turned inside out. */
+	/* The primary button of a page or a dialog: the text and panel colours, inverted. */
 	:is(.btn, .cbi-button):is(.primary, .important), .cbi-page-actions .cbi-button-apply, .cbi-page-actions .cbi-button-save:first-child {
 		--_forma-btn: var(--forma-color-surface-panel);
 		background: var(--forma-color-text);
@@ -340,7 +340,7 @@
 	/* LuCI measures this group and writes its width into every cell of the column, again on each resize. So it is only as wide
 	   as its buttons, however the table is laid out. */
 	.td.cbi-section-actions > * { display: flex; justify-content: flex-end; gap: var(--forma-space-1); width: max-content; margin-inline-start: auto; }
-	/* A narrow screen has no room for the buttons side by side. */
+	/* A narrow viewport has no room for the buttons side by side. */
 	@media (width < 80rem) {
 		.th.cbi-section-actions { display: none; }
 		.td.cbi-section-actions > * { flex-wrap: wrap; max-width: 10rem; }
@@ -348,7 +348,7 @@
 	:is(.table, .th, .td)[width="33%"] { width: 33%; }
 	:is(.table, .th, .td)[width="100%"] { width: 100%; }
 
-	/* Values the machine owns: LuCI names a table's cells and a form's fields after the option they hold. */
+	/* Identifiers: LuCI names a table's cells and a form's fields after the option they hold. */
 	:is(.td, .cbi-value):is([data-name$="mac"], [data-name$="macaddr"], [data-name^="ip"], [data-name$="addr"], [data-name="netmask"], [data-name="broadcast"], [data-name="gateway"],
 		[data-name="target"], [data-name="source"], [data-name="dns"], [data-name="duid"], [data-name="hostid"], [data-name="ifname"], [data-name="device"])
 		:is(input, .cbi-dynlist > .item, .cbi-dropdown),
@@ -391,7 +391,7 @@
 	.ifacebox-head.center::before { color: var(--forma-color-text-muted); }
 	.ifacebox-head.active::before { color: var(--forma-color-success); }
 
-	/* Messages: the colour is a bar at the side, so the text keeps its contrast. */
+	/* Alert messages: the colour is a thick border at the side, so the text keeps its contrast. */
 	.alert-message, .cbi-section-error {
 		--_forma-state: var(--forma-color-warning);
 		position: relative;
@@ -468,7 +468,7 @@
 	}
 	#view > .spinning:first-child { width: max-content; margin: 15vh auto; }
 
-	/* Charts and diagrams that apps draw for a white page. */
+	/* Charts and diagrams that apps draw for a white background. */
 	#view div[style] > svg { background: var(--forma-color-surface-panel); }
 	#syslog { width: 100%; }
 

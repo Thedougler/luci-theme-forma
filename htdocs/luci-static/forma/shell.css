@@ -1,5 +1,5 @@
-/* The frame around every page: the rail, which is a drawer on a phone, the bar and the footer. nido can use tokens.css and
-   components.css without it. */
+/* The shell: the header, the rail, which becomes the phone drawer below 1024 px, and the footer. Also the login page and the
+   ⌘K palette. nido can use tokens.css and components.css without it. */
 @layer forma.shell {
 	.forma-shell {
 		display: grid;
@@ -8,7 +8,7 @@
 		min-height: 100vh;
 	}
 
-	/* The bar stays on top, so what gets focus must stop below it. */
+	/* The header is sticky, so what gets focus must stop below it. */
 	html:has(.forma-shell) { scroll-padding-block: 4rem 1rem; }
 
 	/* What an app sets on every element or on <body> would reach the shell by inheritance. Its rules can't match the shell's

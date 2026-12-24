@@ -19,6 +19,6 @@ Storage access is wrapped in try/catch. Nick decided this on 2026-12-21.
 
 - The `forma-dark`/`forma-light` symlinks and the FormaDark/FormaLight UCI entries go. uci-defaults removes stale entries and repoints `mediaurlbase` from `/luci-static/forma-*` to `/luci-static/forma`.
 - Forma never styles off `data-darkmode`, because third-party apps such as OpenClash rewrite it.
-- The DSL graph reads `data-darkmode` once, so it needs a reload after a live toggle.
+- The DSL graph reads `data-darkmode` once, so it needs a reload when the appearance changes while it is open.
 
 Sources: [D4](../research/2026-12-21-d4-appearance.md).

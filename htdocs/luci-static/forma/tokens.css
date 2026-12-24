@@ -38,7 +38,7 @@
 	:root {
 		color-scheme: light;
 
-		/* Surfaces, from the page up to the controls: depth is a step in brightness, never a shadow. */
+		/* Surfaces, from the page up to the controls: depth is a step in luminance, never a shadow. */
 		--forma-color-surface-ground: light-dark(#f4f5f6, #17191c);
 		--forma-color-surface-panel: light-dark(#ffffff, #1f2226);
 		--forma-color-surface-recess: light-dark(#e9ebed, #272b30);
@@ -50,7 +50,7 @@
 		--forma-color-border: light-dark(#d9dcdf, #33383e);
 		--forma-color-border-control: light-dark(#79838c, #747d86);
 
-		/* The one accent: links, focus and the current place. */
+		/* The one accent: links, focus and the current page. */
 		--forma-color-accent: light-dark(#00757e, #3cc6cf);
 		--forma-color-on-accent: light-dark(#ffffff, #17191c);
 		--forma-color-focus: var(--forma-color-accent);
@@ -129,7 +129,7 @@
 		--forma-font-mono: var(--_forma-system-mono);
 	}
 
-	/* A finger needs more than a mouse pointer. */
+	/* Touch targets are 44 px high, more than a mouse pointer needs. */
 	@media (width < 48rem), (pointer: coarse) {
 		:root { --forma-control-height: 2.75rem; }
 	}

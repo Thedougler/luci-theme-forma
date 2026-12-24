@@ -27,7 +27,7 @@ This amends [ADR 0010](0010-navigation-map-nav-d.md), which had every rail icon 
 ## Considered Options
 
 - **Insert the SVG's markup into the page.** Rejected, because a file could then run script or break the page.
-- **Draw the file with `<img>`.** Rejected: an image can't take the rail's text colour, so `currentColor` in the file would be black in dark too.
+- **Draw the file with `<img>`.** Rejected: an image can't take the rail's text colour, so `currentColor` in the file would be black in the dark appearance too.
 - **Let a package add symbols to the sprite.** Rejected: the header template would have to read and trust markup from other packages, and a package could not use an unchanged icon file.
 
 ## Consequences

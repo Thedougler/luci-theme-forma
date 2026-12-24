@@ -3,8 +3,8 @@
 'require ui';
 'require forma-nav as nav';
 
-/* The command palette (ADR 0001): finds a page by its name, its place or a keyword of the navigation map, and goes there.
- * It changes nothing. Loaded when it is first opened. */
+/* The ⌘K palette (ADR 0001), a command palette that only opens pages: it finds one by its name, its place or a keyword of
+ * the navigation map. Loaded when it is first opened. */
 
 let dialog, input, list, empty;
 let entries = [];

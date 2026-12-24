@@ -120,7 +120,7 @@
 		{% include('themes/forma/partials/nav') %}
 		<a class="forma-skip" data-forma-chrome href="#maincontent">{{ _('Skip to content') }}</a>
 
-		{# LuCI finds #indicators once and keeps it, so there is one, in the bar that every page and width shows. #}
+		{# LuCI finds #indicators once and keeps it, so there is one, in the header that every page and width shows. #}
 		<header class="forma-bar" data-forma-chrome>
 			<button type="button" class="forma-button" id="forma-menu" aria-expanded="false" aria-controls="forma-rail" aria-label="{{ _('Menu') }}">
 				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-menu"/></svg>
@@ -145,7 +145,7 @@
 				<kbd aria-hidden="true"></kbd>
 			</button>
 			<fieldset id="forma-appearance">
-				<legend class="forma-sr">{{ _('Design') }}</legend>
+				<legend class="forma-sr">{{ _('Appearance') }}</legend>
 				{% for (let choice in [ [ 'light', _('Light') ], [ 'dark', _('Dark') ], [ 'auto', _('Auto') ] ]): %}
 				<label><input type="radio" class="forma-sr" name="forma-appearance" value="{{ choice[0] }}"><span>{{ choice[1] }}</span></label>
 				{% endfor %}

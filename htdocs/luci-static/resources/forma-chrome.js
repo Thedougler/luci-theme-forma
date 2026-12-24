@@ -3,8 +3,8 @@
 'require ui';
 'require forma-nav as nav';
 
-/* Draws the shell: the rail, which is a drawer on a phone, and the tabs of the current page. LuCI's menu tree decides
- * what exists; the navigation map decides where it goes. */
+/* Draws the shell: the rail, which becomes the phone drawer below 1024 px, and the tabs of the current page. LuCI's menu
+ * tree decides what exists; the navigation map decides where it goes. */
 
 let tree = null;
 let destinations = [];
@@ -107,7 +107,7 @@ function renderTabs() {
 	});
 }
 
-/* On a phone the rail is a drawer over the page: while it is open, nothing behind it can be reached. */
+/* The phone drawer: the rail over the page. While it is open, the page behind it is inert. */
 function setDrawer(open) {
 	const button = document.getElementById('forma-menu');
 
@@ -134,7 +134,7 @@ function wireDrawer() {
 		if (ev.key === 'Escape' && isOpen())
 			setDrawer(false);
 	});
-	/* Rotating a tablet can bring the rail back while the drawer is open. */
+	/* Rotating a tablet can bring the rail back while the phone drawer is open. */
 	window.matchMedia('(width >= 64rem)').addEventListener('change', (query) => query.matches && isOpen() && setDrawer(false));
 }
 
@@ -148,7 +148,8 @@ function wireAppearance() {
 	show();
 }
 
-/* LuCI's dialogs cover the page but leave it in reach of the Tab key, and don't give focus back when they close. */
+/* Makes LuCI's dialogs modal for the keyboard too: the page behind one is inert, and closing it returns focus to where it
+ * was. LuCI only covers the page. */
 function wireDialogs() {
 	const behind = document.querySelectorAll('.forma-skip, .forma-bar, #forma-rail, #maincontent');
 	let opener = null;
@@ -171,7 +172,7 @@ function wireDialogs() {
 	}).observe(document.body, { attributes: true, attributeFilter: [ 'class' ] });
 }
 
-/* The palette's code is fetched when it is first opened. LuCI may bring a palette of its own on the same keys; then Forma
+/* The ⌘K palette's code is fetched when it is first opened. LuCI may bring a palette of its own on the same keys; then Forma
  * offers none (https://github.com/openwrt/luci/pull/9284). */
 function wireSearch() {
 	if (ui.commandPalette)

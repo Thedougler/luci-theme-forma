@@ -4,7 +4,7 @@ Forma's styles live in three files, `tokens.css`, `components.css` and `shell.cs
 
 **Public tokens** are named `--forma-{category}-{role}[-variant][-state]` and are an API for nido and for luci-apps. Primitives and component internals are private (`--_forma-*`). A compatibility block aliases Bootstrap's 29 public variable names (plus `--background-color`), because about 12 in-tree apps read them with light-only fallbacks.
 
-CI snapshots the sorted public token list. Removing a name is a major release, and happens only after an alias has covered it. Only web features that Baseline marks "widely available" are allowed. Nick decided this on 2026-12-21.
+CI compares the sorted list of public tokens with the recorded one (`tests/tokens.txt`). Removing a name is a major release, and happens only after an alias has covered it. Only web features that Baseline marks "widely available" are allowed. Nick decided this on 2026-12-21.
 
 ## Considered Options
 
