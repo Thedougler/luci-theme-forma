@@ -12,7 +12,7 @@ Forma is tested on disposable `openwrt/rootfs` routers (25.12, snapshot and the 
    - spinner gone;
    - no Forma errors;
    - no horizontal overflow at 320 px.
-3. **Visual regression** against committed reference screenshots, one set per router. Volatile content is masked, and the clock and polling are stopped. Blocking on 25.12 and the twin. On snapshot a difference is only reported.
+3. **Visual regression** against committed reference screenshots, one set, of 25.12. Volatile content is masked, and polling is stopped.
 4. **Accessibility**:
    - axe at WCAG 2.2 AA, with zero tolerance inside Forma's owned surfaces and for contrast;
    - keyboard and focus checks;
@@ -26,7 +26,7 @@ Forma is tested on disposable `openwrt/rootfs` routers (25.12, snapshot and the 
    - SPA persistence, parity, leak and fallback checks.
 6. **Cross-browser**: a WebKit and Firefox smoke test.
 
-Nick decided this on 2026-12-21.
+Nick decided this on 2026-12-21. [ADR 0013](0013-each-test-runs-on-one-router.md) says which router runs what.
 
 ## Considered Options
 
@@ -37,7 +37,7 @@ Nick decided this on 2026-12-21.
 ## Consequences
 
 - WireGuard is not tested: `luci-proto-wireguard` is left out of the test app set (Nick, 2026-12-21, [Q2](../research/2026-12-21-q2-wireguard-in-containers.md)). The VPN group in Network is covered only by whatever VPN pages the other apps bring.
-- About 430 committed reference screenshots. A label-triggered job refreshes them in the same image. Bumping Playwright or the twin is its own PR with new reference screenshots.
+- 64 committed reference screenshots. A label-triggered job refreshes them in the same image. Bumping Playwright or the 25.12 image is its own PR with new reference screenshots.
 - uhttpd's request limits are raised in the test image.
 - The twin overlay must run after extra apps are installed.
 

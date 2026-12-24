@@ -1,6 +1,6 @@
 /*
  * Forma's tokens (ADR 0007). `--forma-*` is public: apps and nido build on it, and tests/tokens.txt records the list.
- * `--_forma-*` is private and may change at any time. Colours are pairs: light, then dark (docs/design/direction.md).
+ * `--_forma-*` is private and may change at any time. Colours are pairs: light, then dark (DESIGN.md).
  */
 @layer forma.reset, forma.tokens, forma.base, forma.components, forma.shell;
 

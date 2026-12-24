@@ -376,18 +376,20 @@
 	.cbi-progressbar > div { height: 100%; width: 0; background: var(--forma-color-text-muted); border-radius: inherit; }
 	.cbi-progressbar::before { content: attr(title); position: absolute; inset-block-end: 100%; max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: var(--forma-text-sm); white-space: nowrap; }
 
-	/* A state is an LED beside its word: lit for up, half for a warning, a ring for down. The shape says it without colour. */
+	/* A state is an LED beside its word: lit for up, half for a warning, a ring for down. The shape says it without colour.
+	   Borders alone draw it: forced colours remove backgrounds and gradients, which would leave three rings. */
 	.label:is(.success, .warning, .danger)::before, .ifacebox-head:is(.center, .active)::before {
 		content: "";
 		display: inline-block;
-		width: .6em;
-		height: .6em;
-		margin-inline-end: .45em;
+		width: .625rem;
+		height: .625rem;
+		margin-inline-end: .4rem;
 		border: 2px solid;
 		border-radius: 50%;
+		vertical-align: -.05em;
 	}
-	.label.success::before, .ifacebox-head.active::before { background: currentColor; }
-	.label.warning::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+	.label.success::before, .ifacebox-head.active::before { border-width: .3125rem; }
+	.label.warning::before { border-inline-start-width: .3125rem; }
 	.ifacebox-head.center::before { color: var(--forma-color-text-muted); }
 	.ifacebox-head.active::before { color: var(--forma-color-success); }
 
@@ -525,6 +527,15 @@
 		.modal { padding: var(--forma-space-4); margin-block: var(--forma-space-3); }
 		.modal.spinning { padding-inline-start: 2.75rem; }
 		.cbi-dropdown[open] > ul.dropdown > li { white-space: normal; overflow-wrap: anywhere; }
+	}
+
+	/* Forced colours, such as Windows contrast themes, drop backgrounds and shadows. System colours, borders and outlines
+	   stay, so they show each state that only a background or a shadow shows otherwise. */
+	@media (forced-colors: active) {
+		input:is([type="checkbox"], [type="radio"]):checked::before, .cbi-progressbar > div { background: CanvasText; }
+		.cbi-progressbar { outline: 1px solid; }
+		.cbi-input-invalid, .cbi-value-error input { border-inline-start-width: 4px; }
+		.cbi-dropdown[open] > ul.dropdown > li:is(.focus, :hover) { outline: 2px solid Highlight; outline-offset: -2px; }
 	}
 
 	@keyframes forma-spin { to { transform: rotate(1turn); } }

@@ -138,6 +138,11 @@
 		#maincontent { padding: var(--forma-space-4); }
 	}
 
+	/* Forced colours drop the background and the shadow that mark the selected page. */
+	@media (forced-colors: active) {
+		#forma-palette [aria-selected="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.forma-drawer-open #forma-rail, #forma-nav-progress[data-state] { transition: none; }
 	}
