@@ -30,7 +30,7 @@ Nick decided this on 2026-12-21. [ADR 0013](0013-each-test-runs-on-one-router.md
 
 ## Considered Options
 
-- **The current `screenshots.mjs` with a person reviewing 216 screenshots.** Rejected because it can't fail on a visual regression. It passed `admin/status/syslog`, which 404s on every target.
+- **The current `screenshots.mjs` with a person reviewing 216 screenshots.** Rejected because it can't fail on a visual regression. It passed `admin/status/syslog`, which returns a 404 error on every target.
 - **reg-cli diffing against the last green main artifact.** Rejected: the reference screenshots are invisible in review, and it adds a second diff engine.
 - **Lost Pixel, BackstopJS.** Rejected, because Lost Pixel is archived, and BackstopJS has had no release since 2024-09.
 
