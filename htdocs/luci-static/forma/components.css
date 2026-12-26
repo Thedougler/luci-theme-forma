@@ -29,8 +29,7 @@
 	:focus-visible { outline: 2px solid var(--forma-color-focus); outline-offset: 2px; }
 
 	h1, h2, h3, h4, h5, h6, legend { font-weight: 600; line-height: 1.25; }
-	h1, h2 { font-size: var(--forma-text-xl); margin-block-end: var(--forma-space-4); }
-	h3, legend { font-size: var(--forma-text-lg); margin-block-end: var(--forma-space-3); }
+	h1, h2, h3, legend { font-size: var(--forma-text-lg); margin-block-end: var(--forma-space-3); }
 	h4, h5, h6 { font-size: var(--forma-text-md); margin-block-end: var(--forma-space-2); }
 	:is(h1, h2, h3, h4, h5, h6) small { color: var(--forma-color-text-muted); font-weight: 400; }
 
@@ -85,7 +84,8 @@
 	.cbi-value > .cbi-value-field { max-width: 48rem; }
 	.cbi-value-description { font-size: var(--forma-text-sm); margin-block-start: var(--forma-space-1); }
 	.cbi-value > :is(.cbi-section, .cbi-tblsection) { width: 100%; }
-	.cbi-value-field var { font-style: normal; color: var(--forma-color-accent); }
+	/* A value inside a sentence, such as the port in a firewall rule. */
+	.cbi-value-field var { font-style: normal; font-weight: 600; }
 	:is(.cbi-value, .cbi-value-field) var:is([data-tooltip], .cbi-tooltip-container) { border-block-end: 1px dotted; cursor: help; }
 
 	input, textarea, select, .cbi-select, .cbi-dropdown:not(.btn, .cbi-button) {
@@ -93,10 +93,11 @@
 		max-width: 100%;
 		min-height: var(--forma-control-height);
 		padding: .3rem .6rem;
-		background: var(--forma-color-surface-recess);
+		background: var(--forma-color-surface-field);
 		border: 1px solid var(--forma-color-border-control);
 		border-radius: var(--forma-radius-control);
 	}
+	:is(input, textarea, select, .cbi-dropdown:not(.btn, .cbi-button)):is([disabled], [readonly]) { background: var(--forma-color-surface-recess); }
 	textarea { min-height: 6rem; font-family: var(--forma-font-mono); font-size: var(--forma-text-sm); }
 	select[multiple] { min-height: 6rem; }
 	input:is([type="file"], [type="range"], [type="image"]) { width: auto; padding: 0; background: none; border: 0; }
@@ -129,8 +130,8 @@
 	input:is([type="checkbox"], [type="radio"])::before { content: ""; width: .7rem; height: .7rem; }
 	input[type="checkbox"]::before { clip-path: polygon(14% 47%, 4% 58%, 38% 92%, 97% 20%, 86% 10%, 37% 70%); }
 	input[type="radio"]::before { border-radius: 50%; width: .45rem; height: .45rem; }
-	input:is([type="checkbox"], [type="radio"]):checked { background: var(--forma-color-accent); border-color: var(--forma-color-accent); }
-	input:is([type="checkbox"], [type="radio"]):checked::before { background: var(--forma-color-on-accent); }
+	input:is([type="checkbox"], [type="radio"]):checked { background: var(--forma-color-text); border-color: var(--forma-color-text); }
+	input:is([type="checkbox"], [type="radio"]):checked::before { background: var(--forma-color-surface-panel); }
 	:is(.cbi-value-field > .cbi-checkbox, .cbi-value-field > div > .cbi-radio) {
 		display: inline-flex;
 		align-items: center;
@@ -162,7 +163,7 @@
 		cursor: pointer;
 	}
 	:is(.btn, .cbi-button, button:not([class])):hover:not([disabled]) { background: var(--forma-color-surface-recess); }
-	:is(.cbi-button-negative, .cbi-button-remove, .cbi-button-reset, .btn.danger), .cbi-section-remove .cbi-button {
+	:is(.cbi-button-negative, .cbi-button-remove, .btn.danger), .cbi-section-remove .cbi-button {
 		--_forma-btn: var(--forma-color-danger);
 	}
 	/* The primary button of a page or a dialog: the text and panel colours, inverted. */
@@ -247,7 +248,7 @@
 	.cbi-dropdown[open] > ul.dropdown > li { min-height: var(--forma-control-height); border-inline-start: 0; }
 	.cbi-dropdown[open] > ul.dropdown > li .hide-open { display: none; }
 	.cbi-dropdown[open] > ul.dropdown > li .hide-close { display: initial; }
-	.cbi-dropdown[open] > ul.dropdown > li[selected] { box-shadow: inset 3px 0 var(--forma-color-accent); font-weight: 600; }
+	.cbi-dropdown[open] > ul.dropdown > li[selected] { box-shadow: inset 3px 0 var(--forma-color-text); font-weight: 600; }
 	.cbi-dropdown[open] > ul.dropdown > li:is(.focus, :hover) { background: var(--forma-color-surface-recess); }
 	.cbi-dropdown[open] > ul.dropdown > li[unselectable] { opacity: var(--disabled-opacity); }
 	.cbi-dropdown > ul > li > input.create-item-input { width: 100%; }
@@ -315,6 +316,7 @@
 	.table, .cbi-progressbar, .ifacebadge { font-variant-numeric: tabular-nums; }
 	.table { display: table; width: 100%; margin-block-end: var(--forma-space-4); position: relative; }
 	.cbi-section .table { margin-block-end: 0; }
+	.table + h3, .network-status-table + .table { margin-block-start: var(--forma-space-5); }
 	.tr { display: table-row; }
 	.th, .td, .table :is(th, td) {
 		display: table-cell;
@@ -325,8 +327,10 @@
 		overflow-wrap: anywhere;
 	}
 	.tr:first-child > :is(.th, .td) { border-block-start: 0; }
-	.table .th, .tr.table-titles, .cbi-section-table-titles { font-weight: 600; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); overflow-wrap: normal; }
+	.table .th, .tr:is(.table-titles, .cbi-section-table-titles) { font-weight: 600; font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); overflow-wrap: normal; }
 	.cbi-section-table-descr .th { font-weight: 400; }
+	/* What a row is called stands out from what it holds. */
+	.td:is(.cbi-section-table-titles, [data-name="name"], [data-name="_name"]) { font-weight: 600; }
 	.cbi-section-table > .tr:not(.table-titles, .cbi-section-table-titles, .placeholder):hover { background: color-mix(in srgb, var(--forma-color-surface-recess) 50%, transparent); }
 	.tr.placeholder { height: 5rem; }
 	.tr.placeholder > .td { position: absolute; inset-inline: 0; text-align: center; padding-block: var(--forma-space-5); color: var(--forma-color-text-muted); }
@@ -337,16 +341,52 @@
 	th[data-sort-direction="desc"]::after { content: " ▼"; }
 	.td :is(input, select, textarea, .cbi-select, .cbi-dynlist, .cbi-dropdown:not(.btn, .cbi-button)):not([type="checkbox"], [type="radio"]) { width: 100%; min-width: 6.5rem; }
 	.td.cbi-section-actions { width: 1%; }
+	/* A row's actions are text until you reach for one, so that the rows are what stands out. Edit, or that a script is
+	   enabled, is what you look for; what can't be undone says so when you are about to press it. */
+	.td.cbi-section-actions :is(.btn, .cbi-button) { --_forma-btn: var(--forma-color-text-muted); padding-inline: .6rem; border-color: transparent; background: none; font-weight: 400; }
+	.td.cbi-section-actions :is(.cbi-button-edit, .cbi-button-positive, .btn:only-child) { --_forma-btn: var(--forma-color-text); font-weight: 600; }
+	.td.cbi-section-actions :is(.btn, .cbi-button):is(:hover, :focus-visible):not([disabled]) { --_forma-btn: var(--forma-color-text); border-color: var(--forma-color-border-control); background: var(--forma-color-surface-panel); }
+	.td.cbi-section-actions :is(.cbi-button-negative, .cbi-button-remove):is(:hover, :focus-visible):not([disabled]) { --_forma-btn: var(--forma-color-danger); }
 	/* LuCI measures this group and writes its width into every cell of the column, again on each resize. So it is only as wide
 	   as its buttons, however the table is laid out. */
 	.td.cbi-section-actions > * { display: flex; justify-content: flex-end; gap: var(--forma-space-1); width: max-content; margin-inline-start: auto; }
 	/* A narrow viewport has no room for the buttons side by side. */
 	@media (width < 80rem) {
 		.th.cbi-section-actions { display: none; }
-		.td.cbi-section-actions > * { flex-wrap: wrap; max-width: 10rem; }
+		.td.cbi-section-actions > * { flex-wrap: wrap; gap: 0; max-width: 14rem; }
+	}
+	/* A row reaches both edges of its panel, and its text lines up with the panel's title. */
+	@media (width >= 48rem) {
+		.cbi-section .table:not(:where([style], .table .table, .cbi-value .table, .modal .table)) {
+			width: calc(100% + 2 * var(--forma-space-4));
+			margin-inline: calc(-1 * var(--forma-space-4));
+
+			:where(.tr) > :is(.th, .td):first-child { padding-inline-start: var(--forma-space-4); }
+			:where(.tr) > :is(.th, .td):last-child { padding-inline-end: var(--forma-space-4); }
+		}
 	}
 	:is(.table, .th, .td)[width="33%"] { width: 33%; }
 	:is(.table, .th, .td)[width="100%"] { width: 100%; }
+	/* LuCI writes what a router reports as rows of a label, a third of the width, and its value. They stand side by side, each
+	   value under its label. */
+	.table:has(> .tr:first-child > .td[width="33%"]:first-child) {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+		gap: var(--forma-space-4) var(--forma-space-5);
+		width: 100%;
+		margin-inline: 0;
+
+		> .tr { display: block; padding: 0; border: 0; }
+		> .tr > .td { display: block; width: auto; padding: 0; border: 0; }
+		> .tr > .td:first-child { font-size: var(--forma-text-sm); color: var(--forma-color-text-muted); }
+
+		@media (width < 48rem) {
+			grid-template-columns: 1fr;
+			gap: var(--forma-space-2);
+			> .tr { display: grid; grid-template-columns: 8rem 1fr; gap: var(--forma-space-3); align-items: baseline; }
+			> .tr:has(.cbi-progressbar) { align-items: center; }
+		}
+	}
 
 	/* Identifiers: LuCI names a table's cells and a form's fields after the option they hold. */
 	:is(.td, .cbi-value):is([data-name$="mac"], [data-name$="macaddr"], [data-name^="ip"], [data-name$="addr"], [data-name="netmask"], [data-name="broadcast"], [data-name="gateway"],
@@ -447,7 +487,25 @@
 	body.modal-overlay-active { overflow: hidden; }
 	body.modal-overlay-active #modal_overlay { visibility: visible; opacity: 1; }
 	.modal { width: 100%; max-width: 40rem; margin: 5vh auto; padding: var(--forma-space-5); background: var(--forma-color-surface-panel); border: 1px solid var(--forma-color-border); border-radius: var(--forma-radius-panel); }
-	.modal:is(.cbi-modal, .uci-dialog) { max-width: 60rem; }
+	.modal.uci-dialog { max-width: 60rem; }
+	/* A form that edits one thing is a panel at the side, so what it belongs to stays in sight. Its title and its buttons
+	   stay while the fields scroll. */
+	#modal_overlay:has(> .cbi-modal) { padding: 0; scroll-padding-block: 4rem 5rem; background: rgb(0 0 0 / .4); }
+	.modal.cbi-modal {
+		display: flex;
+		flex-direction: column;
+		max-width: 44rem;
+		min-height: 100%;
+		margin: 0 0 0 auto;
+		padding-block: 0;
+		border-width: 0;
+		border-inline-start-width: 1px;
+		border-radius: 0;
+		animation: forma-slide 160ms ease-out;
+	}
+	.cbi-modal > :is(h4, .button-row) { position: sticky; z-index: 2; margin-inline: calc(-1 * var(--forma-space-5)); padding: var(--forma-space-4) var(--forma-space-5); background: var(--forma-color-surface-panel); }
+	.cbi-modal > h4 { inset-block-start: 0; border-block-end: 1px solid var(--forma-color-border); margin-block-end: var(--forma-space-4); font-size: var(--forma-text-lg); }
+	.cbi-modal > .button-row { inset-block-end: 0; border-block-start: 1px solid var(--forma-color-border); margin-block-start: auto; }
 	.modal.alert-message { border-inline-start: 4px solid var(--_forma-state); }
 	.modal > :is(pre, textarea) { width: 100%; max-height: 60vh; overflow: auto; }
 
@@ -483,8 +541,22 @@
 	}
 	#view > .spinning:first-child { width: max-content; margin: 15vh auto; }
 
-	/* Charts and diagrams that apps draw for a white background. */
+	/* Diagrams that apps draw for a white background. */
 	#view div[style] > svg { background: var(--forma-color-surface-panel); }
+	/* LuCI's live charts, whose colours are in the elements themselves, for a white background: only !important reaches those.
+	   A series and its legend share a colour name, so each gets one look: solid, dashed or dotted, never by colour alone. */
+	/* eslint-disable css/no-important */
+	#view :is(svg, strong) {
+		&:is([style*="blue"], [style*="#f00"]), :is([style*="blue"], [style*="#ff0000"]) { --_forma-series: var(--forma-color-accent); }
+		&:is([style*="green"], [style*="#f60"]), :is([style*="green"], [style*="#ff6600"]) { --_forma-series: var(--forma-color-text-muted); --_forma-dash: 6 3; --_forma-line: dashed; }
+		&:is([style*="red"], [style*="#fa0"]), :is([style*="red"], [style*="#ffaa00"]) { --_forma-series: var(--forma-color-warning); --_forma-dash: 2 3; --_forma-line: dotted; }
+	}
+	#view div[style*="1px solid #000"]:has(> svg) { background: none !important; border: 0 !important; }
+	#view strong[style*="2px solid"] { border-block-end: 2px var(--_forma-line, solid) var(--_forma-series) !important; }
+	#view svg > polyline[style] { fill: var(--_forma-series) !important; fill-opacity: .1 !important; stroke: var(--_forma-series) !important; stroke-width: 2 !important; stroke-dasharray: var(--_forma-dash, none); }
+	#view svg > line[style*="stroke:black"] { stroke: var(--forma-color-border) !important; stroke-width: 1 !important; }
+	#view svg > text[style*="fill:#eee"] { fill: var(--forma-color-text-muted) !important; font: var(--forma-text-xs) var(--forma-font-sans) !important; text-shadow: none !important; }
+	/* eslint-enable css/no-important */
 	#syslog { width: 100%; }
 
 	.left { text-align: left; }
@@ -503,6 +575,7 @@
 	@media (width < 80rem) {
 		.cbi-section-table:has(.td :is(select, textarea, .cbi-dynlist, input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="button"]))) {
 			&, > :is(tbody, thead), .td { display: block; }
+			&:not(.modal *) { width: 100%; margin-inline: 0; }
 			.tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: var(--forma-space-2) var(--forma-space-4); padding-block: var(--forma-space-3); }
 			.tr + .tr { border-block-start: 1px solid var(--forma-color-border); }
 			.tr:is(.table-titles, .cbi-section-table-titles, .cbi-section-table-descr) { display: none; }
@@ -536,8 +609,22 @@
 		.cbi-progressbar::before { font-size: var(--forma-text-xs); }
 		/* Not a box of its own: LuCI wrote its desktop width into the element, which stays when the window narrows. */
 		.td.cbi-section-actions { display: contents; }
-		.td.cbi-section-actions > * { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start; width: fit-content; max-width: 100%; margin: 0; }
+		.td.cbi-section-actions > * { grid-column: 1 / -1; flex-wrap: wrap; justify-content: flex-start; gap: 0; width: fit-content; max-width: none; margin: 0 -.6rem; }
+		/* A row's name and its switch share the first line, so neither needs its label. */
+		.tr:has(> .cbi-section-table-titles) {
+			row-gap: var(--forma-space-1);
+
+			> .cbi-section-table-titles { grid-row: 1; padding-inline-end: 2.5rem; align-self: center; }
+			> [data-name="enabled"]:has([type="checkbox"]) { grid-area: 1 / 1 / 2 / -1; justify-self: end; }
+			> [data-name="enabled"]:has([type="checkbox"])::before { display: none; }
+			/* What a cell says fits beside its label. */
+			> .td[data-title]:not(:has(input, select, textarea, .cbi-dropdown)) { grid-column: 1 / -1; display: grid; grid-template-columns: 4.5rem 1fr; align-items: baseline; }
+			> .cbi-section-actions > * { margin-block: calc(-1 * var(--forma-space-2)); }
+		}
 		.modal { padding: var(--forma-space-4); margin-block: var(--forma-space-3); }
+		.modal.cbi-modal { margin: 0; padding-block: 0; }
+		.cbi-modal > :is(h4, .button-row) { margin-inline: calc(-1 * var(--forma-space-4)); padding: var(--forma-space-3) var(--forma-space-4); }
+		.cbi-modal > .button-row > .btn { flex: 1; }
 		.modal.spinning { padding-inline-start: 2.75rem; }
 		.cbi-dropdown[open] > ul.dropdown > li { white-space: normal; overflow-wrap: anywhere; }
 	}
@@ -551,9 +638,11 @@
 		.cbi-dropdown[open] > ul.dropdown > li:is(.focus, :hover) { outline: 2px solid Highlight; outline-offset: -2px; }
 	}
 
+	@keyframes forma-slide { from { transform: translateX(3rem); opacity: 0; } }
 	@keyframes forma-spin { to { transform: rotate(1turn); } }
 
 	@media (prefers-reduced-motion: reduce) {
+		.modal.cbi-modal { animation: none; }
 		.spinning::before { animation: none; border-inline-end-color: currentColor; border-style: dotted; }
 	}
 }

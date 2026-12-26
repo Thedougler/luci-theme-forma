@@ -33,7 +33,7 @@ function index(destinations, tree) {
 		const title = _(page.title);
 		const place = [ _(destination.title), ...(page.category ? [ _(page.category) ] : []) ];
 
-		add(page.path, title, place);
+		add(page.path, title, (page === destination.own) ? [] : place);
 		found.at(-1).page = true;
 		below(page.path.split('/').reduce((node, name) => node?.children?.[name], tree) ?? {}, page.path, [ ...place, title ]);
 	})));

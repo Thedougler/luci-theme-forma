@@ -47,9 +47,12 @@ function pagesIn(tree) {
 	return pages;
 }
 
-/* The destinations in order, each with its pages in groups: [{ id, title, icon, groups: [{ id, title, pages }] }].
- * A destination without a page the user may see is left out, and so is an empty group. Two pages with one title in the
- * same destination keep LuCI's category as `category`, to tell them apart; the others drop it. */
+/* The destinations in order, each with its pages in groups: [{ id, title, icon, own, groups: [{ id, title, pages }] }].
+ * A destination without a page the user may see is left out, and so is an empty group.
+ *
+ * `own` is the page that the destination itself stands for: its only page, or the one with its title, such as Overview in
+ * Overview. Pages that share a title keep LuCI's category as `category`, to tell them apart. When only one of them is
+ * outside LuCI's Status, where settings are, it needs none: Firewall and Firewall Status. */
 function build(tree, map) {
 	const found = new Map();
 
@@ -83,9 +86,13 @@ function build(tree, map) {
 		entry.groups = entry.groups.filter((group) => group.pages.length);
 
 		const all = entry.groups.flatMap((group) => group.pages);
-		const shared = new Set(all.map((page) => page.title).filter((title, at, titles) => titles.indexOf(title) !== at));
 
-		all.filter((page) => !shared.has(page.title)).forEach((page) => delete page.category);
+		Object.values(Object.groupBy(all, (page) => page.title)).forEach((namesakes) => {
+			const settings = namesakes.filter((page) => !page.path.startsWith('admin/status/'));
+
+			(settings.length === 1 ? settings : namesakes.length === 1 ? namesakes : []).forEach((page) => delete page.category);
+		});
+		entry.own = (all.length === 1) ? all[0] : all.find((page) => !page.category && _(page.title) === _(entry.title));
 		entry.groups.forEach((group) => group.pages.sort((a, b) =>
 			(a.order[0] - b.order[0]) || (a.order[1] - b.order[1]) || L.naturalCompare(a.name, b.name)));
 

@@ -125,7 +125,11 @@
 			<button type="button" class="forma-button" id="forma-menu" aria-expanded="false" aria-controls="forma-rail" aria-label="{{ _('Menu') }}">
 				<svg class="forma-icon" aria-hidden="true"><use href="#forma-icon-menu"/></svg>
 			</button>
-			<a class="forma-name" href="{{ dispatcher.build_url() }}">{{ hostname }}</a>
+			<div class="forma-where">
+				<a class="forma-name" href="{{ dispatcher.build_url() }}">{{ hostname }}</a>
+				{# The current page, for the eye: forma-chrome.js fills it, and #forma-title is the heading for screen readers. #}
+				<div id="forma-place" aria-hidden="true"></div>
+			</div>
 			<div id="indicators"></div>
 			{# Search is hidden until forma-chrome.js knows that LuCI has none of its own. #}
 			<button type="button" class="forma-button forma-search" hidden aria-label="{{ _('Search') }}">

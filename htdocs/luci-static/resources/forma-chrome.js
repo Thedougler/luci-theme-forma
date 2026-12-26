@@ -56,25 +56,44 @@ const link = (path, content, current) => E('a', {
 	'aria-current': current
 }, content);
 
+const name = (page) => [ _(page.title), page.category ? E('small', [ ` ${_(page.category)}` ]) : '' ];
+
 function renderRail() {
 	const here = L.env.dispatchpath.join('/');
 
 	document.getElementById('topmenu').replaceChildren(...destinations.map((destination) => {
 		const pages = destination.groups.flatMap((group) => group.pages);
+		const { own } = destination;
 		const active = pages.some((page) => nav.holds(page, here));
-		const single = pages.length === 1;
+		/* The destination's own page is the destination, so it isn't listed again below it. */
+		const groups = destination.groups
+			.map((group) => ({ title: group.title, pages: group.pages.filter((page) => page !== own) }))
+			.filter((group) => group.pages.length);
 
 		return E('li', { 'class': 'forma-destination', 'data-destination': destination.id }, [
-			/* The page itself is what is current. A destination with one page stands for it; any other only contains it. */
-			link(pages[0].path, [ icon(destination.icon), E('span', [ _(destination.title) ]) ], active ? (single ? 'page' : 'true') : null),
-			single ? '' : E('div', { 'class': 'forma-pages', 'hidden': active ? null : '' }, destination.groups.map((group) => E('section', [
-				(group.pages.length > 1 && destination.groups.length > 1) ? E('h2', [ group.title ? _(group.title) : _('Other') ]) : '',
+			/* The page itself is what is current; a destination that only contains it is marked differently. */
+			link((own ?? pages[0]).path, [ icon(destination.icon), E('span', [ _(destination.title) ]) ], active ? ((own && nav.holds(own, here)) ? 'page' : 'true') : null),
+			groups.length ? E('div', { 'class': 'forma-pages', 'hidden': active ? null : '' }, groups.map((group) => E('section', [
+				(group.pages.length > 1 && groups.length > 1) ? E('h2', [ group.title ? _(group.title) : _('Other') ]) : '',
 				E('ul', group.pages.map((page) => E('li', [
-					link(page.path, [ _(page.title), page.category ? E('small', [ ` ${_(page.category)}` ]) : '' ], nav.holds(page, here) ? 'page' : null)
+					link(page.path, name(page), nav.holds(page, here) ? 'page' : null)
 				])))
-			])))
+			]))) : ''
 		]);
 	}));
+}
+
+/* The header names the current page as the rail does, after the destination that holds it. A page the rail doesn't list has
+ * only its title. */
+function renderPlace() {
+	const here = L.env.dispatchpath.join('/');
+	const destination = destinations.find(({ groups }) => groups.some(({ pages }) => pages.some((page) => nav.holds(page, here))));
+	const page = destination?.groups.flatMap((group) => group.pages).find((candidate) => nav.holds(candidate, here));
+
+	document.getElementById('forma-place').replaceChildren(
+		(page && page !== destination.own) ? E('span', [ _(destination.title) ]) : '',
+		E('strong', !page ? [ document.getElementById('forma-title').textContent ] : (page === destination.own) ? [ _(destination.title) ] : name(page))
+	);
 }
 
 /* The levels below a page are its tabs. The walk uses the menu as it is: getChildren() follows an alias, and a page that is
@@ -202,6 +221,7 @@ function wireSearch() {
 
 function renderChrome() {
 	renderRail();
+	renderPlace();
 	renderTabs();
 }
 

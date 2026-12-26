@@ -42,6 +42,8 @@
 		--forma-color-surface-ground: light-dark(#f4f5f6, #17191c);
 		--forma-color-surface-panel: light-dark(#ffffff, #1f2226);
 		--forma-color-surface-recess: light-dark(#e9ebed, #272b30);
+		/* What you type into: as light as the paper in light, below the panel in dark. */
+		--forma-color-surface-field: light-dark(#ffffff, #17191c);
 
 		--forma-color-text: light-dark(#1b1e21, #e6e8ea);
 		--forma-color-text-muted: light-dark(#59626b, #9ba3ab);
